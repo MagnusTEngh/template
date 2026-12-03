@@ -13,7 +13,15 @@
         "aarch64-darwin"
       ];
       forEachSystem = nixpkgs.lib.genAttrs systems;
-      commonPackages = pkgs: with pkgs; [ uv{% if 'docs' in components %} quarto{% endif %} ];
+{% if 'docs' in components %}
+      commonPackages =
+        pkgs: with pkgs; [
+          uv
+          quarto
+        ];
+{% else %}
+      commonPackages = pkgs: with pkgs; [ uv ];
+{% endif %}
     in
     {
       packages = forEachSystem (
