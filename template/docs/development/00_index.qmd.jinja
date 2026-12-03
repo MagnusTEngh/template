@@ -83,7 +83,7 @@ gh repo clone mattpocock/skills /tmp/mattpocock-skills
 cp -r /tmp/mattpocock-skills/.agents/skills/<skill-name> .agents/skills/
 ```
 
-Skills are installed to `.agents/skills/` and configured via `AGENTS.md`.
+Skills are installed to `.agents/skills/` and configured via `AGENTS.md`. `.agents/` is a symlink to `.claude/`, so the installed skills are also visible to Claude Code.
 
 {% endif %}
 
