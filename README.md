@@ -28,7 +28,7 @@ Adds Git configuration files including `.gitattributes` for file handling and `.
 
 ### Agents
 
-Adds AGENTS.md boilerplate and instructions for installing agent skills with `npx` and `gh`.
+Adds AGENTS.md boilerplate and instructions for installing agent skills with `npx` and `gh`. The generated project symlinks `.agents/` to `.claude/` so skills work with both conventions.
 
 ### Docs
 

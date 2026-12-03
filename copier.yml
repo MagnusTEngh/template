@@ -43,6 +43,15 @@ _tasks:
       echo "The docs will be included as .qmd files, but Great Docs build will not work."
     when: "{% if 'docs' in components and 'python' not in components %}true{% endif %}"
     help: Warn about docs without python
+  - command: |
+      mkdir -p .claude
+      if [ -e .agents ] && [ ! -L .agents ]; then
+        echo "WARNING: .agents already exists and is not a symlink; leaving it in place."
+      else
+        ln -sfn .claude .agents
+      fi
+    when: "{% if 'agents' in components %}true{% endif %}"
+    help: Symlink .agents/ to .claude/ so skills are visible to both
 
 _exclude:
   - "{% if 'git' not in components %}.gitattributes{% endif %}"
