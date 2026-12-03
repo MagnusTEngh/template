@@ -28,7 +28,7 @@ Adds Git configuration files including `.gitattributes` for file handling and `.
 
 ### Agents
 
-Adds some boilerplate skills and tools to enable efficient use of agents.
+Adds AGENTS.md boilerplate and instructions for installing agent skills with `npx` and `gh`.
 
 ### Docs
 
@@ -53,7 +53,7 @@ Scaffolding for a detailed and structured docs/ folder using [Great Docs](https:
 
 **One-time setup**: Settings → Pages → Source: "GitHub Actions" (or `gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow`)
 
-Adds architecture and ADR skeleton to build detailed and useful documentation. If agents are included, it adds a curator to help maintain the documentation.
+Adds architecture and ADR skeleton to build detailed and useful documentation. If agents are included, AGENTS.md points agents at the docs/ conventions to follow when maintaining it.
 
 ### Nix
 

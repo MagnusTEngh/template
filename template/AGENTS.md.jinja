@@ -17,14 +17,32 @@ Then use these commands:
 - `bd close <id> "reason"` finishes a task
 - `bd remember "insight"` stores project memory
 
-## Roles
+## Skills
 
-Load the matching skill from `.agents/skills/`:
+Skills are not bundled with this project. Install them when needed:
 
-- `leader`: plans and delegates
-- `worker`: implements one issue
-- `reviewer`: reviews one change, read-only
-- `curator`: audits and updates docs/
+### npx ([skills.sh](https://skills.sh))
+
+```bash
+npx skills@latest add mattpocock/skills -a <agent>
+```
+
+- Omit `-a <agent>` to choose agents interactively
+- When the installer asks which skills to take, include `setup-matt-pocock-skills`
+- Run `/setup-matt-pocock-skills` once after installing to configure the issue tracker, triage labels, and domain docs
+- Update installed skills with `npx skills update`
+
+### gh (manual install from GitHub)
+
+```bash
+gh repo clone mattpocock/skills /tmp/mattpocock-skills
+mkdir -p .agents/skills
+cp -r /tmp/mattpocock-skills/.agents/skills/<skill-name> .agents/skills/
+```
+
+- List available skills: `gh api repos/mattpocock/skills/contents/.agents/skills --jq '.[].name'`
+- Copy only the skills you need; each skill is a self-contained folder with a `SKILL.md`
+- Update by re-copying the skill folder from the upstream repo
 
 ## Context
 
