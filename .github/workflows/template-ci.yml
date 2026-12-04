@@ -19,6 +19,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
+          cache-dependency-glob: template/python/pyproject.toml.jinja
 
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@v13
