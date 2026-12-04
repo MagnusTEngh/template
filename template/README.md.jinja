@@ -1,5 +1,5 @@
 # {{ project_name }}
-{%- if 'nix' in components or 'python' in components %}
+{%- if 'nix' in components or 'python' in components or 'typescript' in components %}
 
 ## Prek
 
@@ -25,4 +25,17 @@ Prek hooks:
 - **pytest**: Runs Python tests
 - **ruff**: Lints Python files
 - **ruff-format**: Formats Python files
+{%- endif %}
+{%- if 'typescript' in components %}
+
+## TypeScript
+
+Prek hooks:
+
+- **tsc**: Type checking with tsc
+- **vitest**: Runs TypeScript tests
+- **biome-lint**: Lints TypeScript files
+- **biome-format**: Formats TypeScript files
+
+Scripts live in `ts/` (`npm run typecheck`, `npm test`, `npm run lint`, `npm run format`).
 {%- endif %}

@@ -9,12 +9,13 @@ project_name:
 components:
   type: str
   multiselect: true
-  default: ['git', 'nix', 'python', 'agents', 'docs', 'renovate']
+  default: ['git', 'nix', 'python', 'typescript', 'agents', 'docs', 'renovate']
   help: Which components should be included? (All enabled by default)
   choices:
     - git
     - nix
     - python
+    - typescript
     - agents
     - docs
     - renovate
@@ -53,9 +54,14 @@ _exclude:
   - "{% if 'python' not in components %}pyproject.toml.jinja{% endif %}"
   - "{% if 'python' not in components %}.python-version{% endif %}"
   - "{% if 'python' not in components %}.github/workflows/tests.yml.jinja{% endif %}"
-  - "{% if 'python' not in components %}.github/workflows/prek.yml.jinja{% endif %}"
+  - "{% if 'python' not in components and 'typescript' not in components %}.github/workflows/prek.yml.jinja{% endif %}"
   - "{% if 'docs' not in components %}docs/**{% endif %}"
   - "{% if 'docs' not in components %}docs/development/00_index.qmd.jinja{% endif %}"
   - "{% if 'docs' not in components %}great-docs.yml.jinja{% endif %}"
   - "{% if 'docs' not in components %}scripts/coverage_page.py.jinja{% endif %}"
   - "{% if 'renovate' not in components %}.github/renovate.json.jinja{% endif %}"
+  - "{% if 'typescript' not in components %}ts/**{% endif %}"
+  - "{% if 'typescript' not in components %}.prek/hooks/tsc.sh{% endif %}"
+  - "{% if 'typescript' not in components %}.prek/hooks/vitest.sh{% endif %}"
+  - "{% if 'typescript' not in components %}.prek/hooks/biome.sh{% endif %}"
+  - "{% if 'typescript' not in components %}.prek/hooks/biome-format.sh{% endif %}"
