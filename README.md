@@ -6,7 +6,7 @@ Repository template for projects.
 
 `.github/workflows/template-ci.yml` generates this repository as a new project with **all components enabled** and verifies that:
 
-- the generated Python environment builds (`uv sync --all-groups`),
+- the generated Python environment builds (`uv sync --all-groups` in `python/`),
 - the generated Nix flake evaluates and its default package builds (`nix flake check`, `nix build`),
 - every prek hook passes in the generated project (`prek run -a`).
 
@@ -43,9 +43,9 @@ Scaffolding for a detailed and structured docs/ folder using [Great Docs](https:
 
 **Local Usage (with Python):**
 - Install [Quarto](https://quarto.org/) for rendering
-- Install dependencies: `uv sync --all-groups`
-- Build the site: `uv run great-docs build`
-- Preview locally: `uv run great-docs preview`
+- Install dependencies: `cd python && uv sync --all-groups`
+- Build the site: `uv --project python run great-docs build`
+- Preview locally: `uv --project python run great-docs preview`
 
 **Local Usage (without Python):**
 - Install [Quarto](https://quarto.org/) for rendering
@@ -67,7 +67,7 @@ Prek hooks:
 
 ### Python
 
-Consists of a uv project boilerplate for the project.
+Consists of a uv project boilerplate for the project. Everything lives in `python/` (`python/src/`, `python/tests/`, `python/pyproject.toml`).
 
 Prek hooks:
 
@@ -78,7 +78,7 @@ Prek hooks:
 
 **Test Coverage:**
 
-- Locally: `pytest`, then open `htmlcov/index.html`
+- Locally: `cd python && pytest`, then open `python/htmlcov/index.html`
 - On GitHub: the coverage summary table appears on each workflow run page, PR runs upload the HTML as the `coverage-html` artifact, and pushes to main publish the full report to `https://<owner>.github.io/<repo>/coverage/`
 - One-time setup for repos created from this template: Settings → Pages → Source: "GitHub Actions" (or `gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow`)
 

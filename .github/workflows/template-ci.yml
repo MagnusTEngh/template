@@ -42,7 +42,7 @@ jobs:
           git commit -m "Initial commit"
 
       - name: Build generated project
-        working-directory: generated
+        working-directory: generated/python
         run: uv sync --all-groups
 
       - name: Install generated TypeScript dependencies
@@ -72,5 +72,5 @@ jobs:
       - name: Run prek on generated project
         working-directory: generated
         run: |
-          source .venv/bin/activate
+          source python/.venv/bin/activate
           prek run -a --show-diff-on-failure
