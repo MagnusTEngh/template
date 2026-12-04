@@ -36,6 +36,18 @@ uv run pytest
 
 {% endif %}
 
+{% if 'typescript' in components %}
+### TypeScript Development
+
+All TypeScript lives in `ts/`. Run `npm install` there first.
+
+- **Tests with coverage**: `npm test`
+- **Type check**: `npm run typecheck`
+- **Lint**: `npm run lint`
+- **Format**: `npm run format`
+
+{% endif %}
+
 {% if 'nix' in components %}
 ### Nix Development
 

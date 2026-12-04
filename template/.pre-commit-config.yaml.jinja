@@ -72,3 +72,33 @@ repos:
         files: \.py$
         groups: [python]
 {% endif %}
+{% if 'typescript' in components %}
+      # TypeScript component hooks
+      - id: tsc
+        name: TS Type Check
+        entry: .prek/hooks/tsc.sh
+        language: script
+        files: \.ts$
+        groups: [typescript]
+
+      - id: vitest
+        name: TS Tests
+        entry: .prek/hooks/vitest.sh
+        language: script
+        files: \.ts$
+        groups: [typescript]
+
+      - id: biome-lint
+        name: Biome Lint
+        entry: .prek/hooks/biome.sh
+        language: script
+        files: \.ts$
+        groups: [typescript]
+
+      - id: biome-format
+        name: Biome Format
+        entry: .prek/hooks/biome-format.sh
+        language: script
+        files: \.ts$
+        groups: [typescript]
+{% endif %}

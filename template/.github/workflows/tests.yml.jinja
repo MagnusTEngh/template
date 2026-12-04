@@ -20,6 +20,10 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync --all-groups
+{% if 'typescript' in components %}
+      - run: npm install
+        working-directory: ts
+{% endif %}
       - uses: j178/prek-action@v2
         with:
           install-only: true

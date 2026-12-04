@@ -30,7 +30,7 @@ jobs:
         run: |
           copier copy --defaults --trust \
             --data project_name="template-test" \
-            --data 'components=["git","nix","python","agents","docs","renovate"]' \
+            --data 'components=["git","nix","python","typescript","agents","docs","renovate"]' \
             "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/generated"
 
       - name: Commit generated project
@@ -44,6 +44,10 @@ jobs:
       - name: Build generated project
         working-directory: generated
         run: uv sync --all-groups
+
+      - name: Install generated TypeScript dependencies
+        working-directory: generated/ts
+        run: npm install
 
       - name: Check generated Nix flake
         run: nix flake check ./generated

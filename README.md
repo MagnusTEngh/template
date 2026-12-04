@@ -81,3 +81,14 @@ Prek hooks:
 - Locally: `pytest`, then open `htmlcov/index.html`
 - On GitHub: the coverage summary table appears on each workflow run page, PR runs upload the HTML as the `coverage-html` artifact, and pushes to main publish the full report to `https://<owner>.github.io/<repo>/coverage/`
 - One-time setup for repos created from this template: Settings → Pages → Source: "GitHub Actions" (or `gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow`)
+
+### TypeScript
+
+Consists of an npm project in `ts/` using TypeScript, Vitest and Biome. Everything lives in `ts/`.
+
+Prek hooks:
+
+- **tsc**: Type checking with tsc
+- **vitest**: Runs TypeScript tests
+- **biome-lint**: Lints TypeScript files
+- **biome-format**: Formats TypeScript files

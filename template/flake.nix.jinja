@@ -17,10 +17,13 @@
       commonPackages =
         pkgs: with pkgs; [
           uv
+{% if 'typescript' in components %}
+          nodejs
+{% endif %}
           quarto
         ];
 {% else %}
-      commonPackages = pkgs: with pkgs; [ uv ];
+      commonPackages = pkgs: with pkgs; [ uv {% if 'typescript' in components %}nodejs {% endif %}];
 {% endif %}
     in
     {
