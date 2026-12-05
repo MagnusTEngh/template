@@ -4,21 +4,20 @@ title: Documentation
 
 # Documentation
 
-Every folder has a README with a summary and/or index of its contents. Consult these to efficiently find relevant information.
+This docs folder follows [Diataxis](https://diataxis.fr/): **how-to** contains steps for a task, **reference** contains facts to look up, and **explanation** contains why and how the project fits together. Each folder has a `00_index` with a summary and index of its contents.
 
-## Architecture
+## Where things live
 
-- [Architecture Overview](explanation/architecture/00_overview.qmd)
-- [Architecture Decisions](explanation/architecture/decisions/00_index.qmd)
+- Architecture overview -> [explanation/architecture/00_overview.qmd](explanation/architecture/00_overview.qmd)
+- ADRs -> [explanation/architecture/decisions/00_index.qmd](explanation/architecture/decisions/00_index.qmd)
+- Glossary -> [reference/00_glossary.qmd](reference/00_glossary.qmd)
+- Development guides -> [how-to/](how-to/00_index.qmd)
+- Documentation rules -> [01_rules.qmd](01_rules.qmd)
 
-## Development
+## Adding a new document
 
-- [How-to Guides](how-to/00_index.qmd)
+Put it in the folder that matches its single purpose and add it to that folder's `00_index`:
 
-## Reference
-
-- [Glossary](reference/00_glossary.qmd)
-
-## Rules
-
-- [Documentation Rules](01_rules.qmd)
+- Steps to complete a task -> `how-to/`
+- Facts to look up (commands, hooks, thresholds, terms) -> `reference/`
+- Why and how things fit together (architecture, decisions) -> `explanation/`
