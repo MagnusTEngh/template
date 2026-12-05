@@ -53,7 +53,7 @@ Scaffolding for a detailed and structured docs/ folder using [Great Docs](https:
 
 **One-time setup**: Settings → Pages → Source: "GitHub Actions" (or `gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow`)
 
-Adds architecture and ADR skeleton to build detailed and useful documentation. If agents are included, AGENTS.md points agents at the docs/ conventions to follow when maintaining it.
+Adds a [Diataxis](https://diataxis.fr/)-structured docs/ folder with three quadrants: `how-to/` (task steps), `reference/` (lookup facts such as hooks and the glossary), and `explanation/` (architecture and ADRs). If agents are included, AGENTS.md points agents at the docs/ conventions to follow when maintaining it.
 
 ### Nix
 
