@@ -1,5 +1,6 @@
 ---
 title: ADR Index
+guide-section: Explanation
 ---
 
 # ADR Index

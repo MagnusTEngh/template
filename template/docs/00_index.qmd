@@ -8,12 +8,12 @@ Every folder has a README with a summary and/or index of its contents. Consult t
 
 ## Architecture
 
-- [Architecture Overview](architecture/00_overview.qmd)
-- [Architecture Decisions](architecture/decisions/00_index.qmd)
+- [Architecture Overview](explanation/architecture/00_overview.qmd)
+- [Architecture Decisions](explanation/architecture/decisions/00_index.qmd)
 
 ## Development
 
-- [Development Guide](development/00_index.qmd)
+- [How-to Guides](how-to/00_index.qmd)
 
 ## Reference
 
