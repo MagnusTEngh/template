@@ -1,0 +1,21 @@
+---
+title: Nix Development
+guide-section: How-to
+---
+
+# Nix Development
+
+## Development Shell
+
+Enter the Nix development shell:
+```bash
+nix develop
+```
+
+This provides all the tools and dependencies defined in `flake.nix`.
+
+## Nix Tools
+
+- **Format**: `nix fmt`
+- **Lint**: `nix run nixpkgs/statix -- check`
+- **Dead code check**: `nix run nixpkgs/deadnix -- .`

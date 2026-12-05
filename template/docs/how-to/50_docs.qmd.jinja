@@ -1,0 +1,27 @@
+---
+title: Building Documentation
+guide-section: How-to
+---
+
+# Building Documentation
+
+{% if 'nix' in components %}
+Quarto is included in the development shell:
+```bash
+nix develop
+```
+{% else %}
+Install [Quarto](https://quarto.org/) first.
+{% endif %}
+
+Then build:
+```bash
+uv --project python run great-docs build
+```
+
+Preview locally:
+```bash
+uv --project python run great-docs preview
+```
+
+See [Documentation Rules](../01_rules.qmd) before adding or changing docs, and [Reference](../reference/00_index.qmd) for hooks and coverage facts.

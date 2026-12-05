@@ -1,0 +1,27 @@
+---
+title: Python Development
+guide-section: How-to
+---
+
+# Python Development
+
+All Python lives in `python/`. Run `uv sync --all-groups` there first.
+
+## Running Tests
+
+Run all tests with coverage:
+```bash
+cd python
+uv run pytest
+```
+
+## Test Coverage
+
+- View local HTML report: Open `python/htmlcov/index.html` in your browser
+- Coverage is automatically generated on every test run
+- See [Coverage](../reference/20_coverage.qmd) for the threshold and configuration
+
+## Code Quality
+
+- **Linting**: `cd python && uv run ruff check .`
+- **Formatting**: `cd python && uv run ruff format .`

@@ -1,0 +1,28 @@
+---
+title: How-to Guides
+guide-section: How-to
+---
+
+# How-to Guides
+
+Step-by-step instructions for specific development tasks. Each guide assumes you know why you are doing the task and shows you how to do it.
+
+## Guides
+
+{% if 'python' in components %}
+- [Python Development](10_python.qmd)
+{% endif %}
+{% if 'typescript' in components %}
+- [TypeScript Development](20_typescript.qmd)
+{% endif %}
+{% if 'nix' in components %}
+- [Nix Development](30_nix.qmd)
+{% endif %}
+{% if 'agents' in components %}
+- [Agent Scaffolding](40_agents.qmd)
+{% endif %}
+{% if 'docs' in components %}
+- [Building Documentation](50_docs.qmd)
+{% endif %}
+
+Facts and lookup material (hooks, thresholds, glossary) live in [Reference](../reference/00_index.qmd).
