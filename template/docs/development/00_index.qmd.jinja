@@ -11,28 +11,26 @@ This guide explains how to use the different components of this template.
 {% if 'python' in components %}
 ### Python Development
 
+All Python lives in `python/`. Run `uv sync --all-groups` there first.
+
 #### Running Tests
 
 Run all tests with coverage:
 ```bash
-pytest
-```
-
-Or with uv:
-```bash
+cd python
 uv run pytest
 ```
 
 #### Test Coverage
 
-- View local HTML report: Open `htmlcov/index.html` in your browser
+- View local HTML report: Open `python/htmlcov/index.html` in your browser
 - Coverage is automatically generated on every test run
-- Minimum coverage threshold: 80% (configurable in pyproject.toml)
+- Minimum coverage threshold: 80% (configurable in `python/pyproject.toml`)
 
 #### Code Quality
 
-- **Linting**: `uv run ruff check .`
-- **Formatting**: `uv run ruff format .`
+- **Linting**: `cd python && uv run ruff check .`
+- **Formatting**: `cd python && uv run ruff format .`
 
 {% endif %}
 
@@ -144,12 +142,12 @@ Install [Quarto](https://quarto.org/) first.
 
 Then build:
 ```bash
-uv run great-docs build
+uv --project python run great-docs build
 ```
 
 Preview locally:
 ```bash
-uv run great-docs preview
+uv --project python run great-docs preview
 ```
 
 #### Documentation Structure

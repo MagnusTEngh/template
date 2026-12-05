@@ -47,7 +47,7 @@ def get_fail_under() -> int:
 def main() -> None:
     """Generate coverage.qmd from coverage.json."""
     coverage_json_path = Path("coverage.json")
-    output_path = Path("docs/coverage.qmd")
+    output_path = Path("../docs/coverage.qmd")
 
     if not coverage_json_path.exists():
         print("Error: coverage.json not found. Run 'uv run coverage json' first.")
