@@ -37,10 +37,12 @@ Always included: a [Diataxis](https://diataxis.fr/)-structured docs/ folder buil
 
 The docs site is built by the `Docs` workflow and published to `https://<owner>.github.io/<repo>/`.
 
+Generators write Markdown fragments into the gitignored `.generated/` directory at the repo root; static pages pull them in with the Snippets extension (`--8<--`). The Python coverage page embeds the full per-file coverage table, and API reference pages are generated automatically (Python from docstrings via mkdocstrings, Nix from RFC 145 doc comments via nixdoc). Each active language owns one coverage section and one API page; a new language needs one generator step in `docs.yml`, one API page, plus nav and `exclude_docs` entries.
+
 **Local Usage:**
 - Preview locally: `uvx zensical serve`
 - Build the site: `uvx zensical build --clean`
-- With Python, zensical is pinned in the dev group: `uv --project python run zensical serve`
+- With Python, zensical is pinned in the dev group and mkdocstrings-python in a `docs` group: `uv --project python run --all-groups zensical serve` (generate the fragments in `.generated/` first, see `docs/how-to/development.md`)
 
 **One-time setup**: Settings → Pages → Source: "GitHub Actions" (or `gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow`)
 
