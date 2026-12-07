@@ -3,6 +3,7 @@
 This guide explains how to use the different components of this template.
 
 {%- if 'python' in components %}
+
 ## Python Development
 
 All Python lives in `python/`. Run `uv sync --all-groups` there first.
@@ -10,6 +11,7 @@ All Python lives in `python/`. Run `uv sync --all-groups` there first.
 ### Running Tests
 
 Run all tests with coverage:
+
 ```bash
 cd python
 uv run pytest
@@ -24,6 +26,7 @@ See [Coverage](../reference/coverage.md) for the threshold and reports.
 
 {%- endif %}
 {%- if 'typescript' in components %}
+
 ## TypeScript Development
 
 All TypeScript lives in `ts/`. Run `npm install` there first.
@@ -35,9 +38,11 @@ All TypeScript lives in `ts/`. Run `npm install` there first.
 
 {%- endif %}
 {%- if 'nix' in components %}
+
 ## Nix Development
 
 Enter the Nix development shell:
+
 ```bash
 nix develop
 ```
@@ -52,6 +57,7 @@ Nix tools:
 
 {%- endif %}
 {%- if 'git' in components %}
+
 ## Git Configuration
 
 The template includes:
@@ -63,6 +69,7 @@ These files are automatically included when you initialize a git repository.
 
 {%- endif %}
 {%- if 'agents' in components %}
+
 ## Agent Scaffolding
 
 ### Skills
@@ -70,6 +77,7 @@ These files are automatically included when you initialize a git repository.
 Skills are not bundled with this project. Install them when needed:
 
 With npx ([skills.sh](https://skills.sh)):
+
 ```bash
 npx skills@latest add mattpocock/skills -a <agent>
 ```
@@ -80,6 +88,7 @@ npx skills@latest add mattpocock/skills -a <agent>
 - Update installed skills with `npx skills update`
 
 With gh (manual install from GitHub):
+
 ```bash
 gh repo clone mattpocock/skills /tmp/mattpocock-skills
 mkdir -p .agents/skills
@@ -110,6 +119,7 @@ Then use these commands:
 - `bd remember "insight"` stores project memory
 
 {%- endif %}
+
 ## Documentation
 
 The docs are built with [Zensical](https://zensical.org/) and organized by [Diataxis](https://diataxis.fr/). Preview the site locally:
