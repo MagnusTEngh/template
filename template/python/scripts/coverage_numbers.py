@@ -15,10 +15,14 @@ MARKERS = {"python": ("<!-- coverage:python:start -->", "<!-- coverage:python:en
 
 def python_block(coverage_json: Path) -> str:
     totals = json.loads(coverage_json.read_text())["totals"]
-    percent = f"{totals['percent_covered']:.1f}%"
+    lines = f"{totals['covered_lines']}/{totals['num_statements']}"
+    branches = f"{totals['covered_branches']}/{totals['num_branches']}"
     return (
-        f"- Coverage: **{percent}** (statements + branches)\n"
-        f"- Threshold: {totals['percent_covered']:.0f}% minimum\n"
+        "| Metric | Value |\n"
+        "|---|---|\n"
+        f"| Coverage | {totals['percent_covered_display']}% |\n"
+        f"| Statements | {lines} |\n"
+        f"| Branches | {branches} |\n"
     )
 
 
