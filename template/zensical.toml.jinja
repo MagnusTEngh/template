@@ -1,0 +1,16 @@
+[project]
+site_name = "{{ project_name }}"
+nav = [
+  { "Home" = "index.md" },
+  { "Tutorials" = "tutorials/index.md" },
+  { "How-to guides" = ["how-to/index.md", "how-to/development.md"] },
+  { "Reference" = [
+    "reference/index.md",
+    "reference/glossary.md",
+    "reference/documentation-rules.md",
+{%- if 'python' in components %}
+    "reference/coverage.md",
+{%- endif %}
+  ] },
+  { "Explanation" = ["explanation/index.md", "explanation/architecture.md", "explanation/decisions/index.md", "explanation/decisions/template.md"] },
+]
