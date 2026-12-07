@@ -13,7 +13,15 @@
         "aarch64-darwin"
       ];
       forEachSystem = nixpkgs.lib.genAttrs systems;
-      commonPackages = pkgs: with pkgs; [ uv {% if 'typescript' in components %}nodejs {% endif %}];
+{% if 'typescript' in components %}
+      commonPackages =
+        pkgs: with pkgs; [
+          uv
+          nodejs
+        ];
+{% else %}
+      commonPackages = pkgs: with pkgs; [ uv ];
+{% endif %}
     in
     {
       packages = forEachSystem (
