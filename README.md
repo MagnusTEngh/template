@@ -8,6 +8,7 @@ Repository template for projects.
 
 - the generated Python environment builds (`uv sync --all-groups` in `python/`),
 - the generated Nix flake evaluates and its default package builds (`nix flake check`, `nix build`),
+- the generated docs build (`uvx zensical build --clean`), also with only the git component,
 - every prek hook passes in the generated project (`prek run -a`).
 
 ## Common
@@ -20,7 +21,7 @@ This template uses [Prek](https://github.com/prek/prek) for pre-commit hooks. Ea
 
 ## Components 
 
-Self contained components that can be toggled.
+Self contained components that can be toggled. Docs are always included (see below).
 
 ### Git
 
@@ -32,28 +33,16 @@ Adds AGENTS.md boilerplate and instructions for installing agent skills with `np
 
 ### Docs
 
-Scaffolding for a detailed and structured docs/ folder using [Great Docs](https://github.com/posit-dev/great-docs).
+Always included: a [Diataxis](https://diataxis.fr/)-structured docs/ folder built with [Zensical](https://zensical.org/). The quadrants are `tutorials/` (whole tasks taught start to finish), `how-to/` (task steps), `reference/` (lookup facts such as the glossary and coverage), and `explanation/` (architecture and ADRs). If agents are included, AGENTS.md points agents at the docs/ conventions to follow when maintaining it.
 
-**Note**: The Docs component can be used without Python, but Great Docs requires Python to function. If you enable Docs without Python, you will get the .qmd files but Great Docs build will not work. It is recommended to enable both Docs and Python components together.
+The docs site is built by the `Docs` workflow and published to `https://<owner>.github.io/<repo>/`.
 
-**Features:**
-- All existing docs/ content is included as the User Guide
-- Test coverage results are displayed in the docs site at `/coverage/` (when Python is also enabled)
-- Site is published to `https://<owner>.github.io/<repo>/`
-
-**Local Usage (with Python):**
-- Install [Quarto](https://quarto.org/) for rendering
-- Install dependencies: `cd python && uv sync --all-groups`
-- Build the site: `uv --project python run great-docs build`
-- Preview locally: `uv --project python run great-docs preview`
-
-**Local Usage (without Python):**
-- Install [Quarto](https://quarto.org/) for rendering
-- Use Quarto directly: `quarto render docs/`
+**Local Usage:**
+- Preview locally: `uvx zensical serve`
+- Build the site: `uvx zensical build --clean`
+- With Python, zensical is pinned in the dev group: `uv --project python run zensical serve`
 
 **One-time setup**: Settings → Pages → Source: "GitHub Actions" (or `gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow`)
-
-Adds a [Diataxis](https://diataxis.fr/)-structured docs/ folder with three quadrants: `how-to/` (task steps), `reference/` (lookup facts such as hooks and the glossary), and `explanation/` (architecture and ADRs). If agents are included, AGENTS.md points agents at the docs/ conventions to follow when maintaining it.
 
 ### Nix
 
@@ -79,8 +68,7 @@ Prek hooks:
 **Test Coverage:**
 
 - Locally: `cd python && pytest`, then open `python/htmlcov/index.html`
-- On GitHub: the coverage summary table appears on each workflow run page, PR runs upload the HTML as the `coverage-html` artifact, and pushes to main publish the full report to `https://<owner>.github.io/<repo>/coverage/`
-- One-time setup for repos created from this template: Settings → Pages → Source: "GitHub Actions" (or `gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow`)
+- On GitHub: the coverage summary table appears on each workflow run page, PR runs upload the HTML as the `coverage-html` artifact, and pushes to main publish the full report linked from the docs coverage page (`https://<owner>.github.io/<repo>/coverage/python/`)
 
 ### TypeScript
 

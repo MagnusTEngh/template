@@ -31,7 +31,7 @@ jobs:
         run: |
           copier copy --defaults --trust \
             --data project_name="template-test" \
-            --data 'components=["git","nix","python","typescript","agents","docs","renovate"]' \
+            --data 'components=["git","nix","python","typescript","agents","renovate"]' \
             "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/generated"
 
       - name: Commit generated project
@@ -70,8 +70,36 @@ jobs:
           nix profile install nixpkgs#statix nixpkgs#deadnix
           echo "$HOME/.nix-profile/bin" >> "$GITHUB_PATH"
 
+      - name: Build generated docs
+        working-directory: generated
+        run: uvx zensical build --clean
+
       - name: Run prek on generated project
         working-directory: generated
         run: |
           source python/.venv/bin/activate
           prek run -a --show-diff-on-failure
+
+  docs-minimal:
+    name: Docs without optional components
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install copier
+        run: uv tool install copier
+
+      - name: Generate template with git only
+        run: |
+          copier copy --defaults --trust \
+            --data project_name="template-min" \
+            --data 'components=["git"]' \
+            "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/minimal"
+
+      - name: Build docs without python
+        working-directory: minimal
+        run: uvx zensical build --clean

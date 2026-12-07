@@ -9,7 +9,7 @@ project_name:
 components:
   type: str
   multiselect: true
-  default: ['git', 'nix', 'python', 'typescript', 'agents', 'docs', 'renovate']
+  default: ['git', 'nix', 'python', 'typescript', 'agents', 'renovate']
   help: Which components should be included? (All enabled by default)
   choices:
     - git
@@ -17,7 +17,6 @@ components:
     - python
     - typescript
     - agents
-    - docs
     - renovate
 
 renovate_level:
@@ -37,13 +36,6 @@ _tasks:
       fi
     when: "{% if 'git' in components %}true{% endif %}"
     help: Initialize git repository if not already present
-  - command: |
-      echo "WARNING: The 'docs' component is selected without 'python'."
-      echo "Great Docs requires Python to function properly."
-      echo "It is strongly recommended to also enable the 'python' component."
-      echo "The docs will be included as .qmd files, but Great Docs build will not work."
-    when: "{% if 'docs' in components and 'python' not in components %}true{% endif %}"
-    help: Warn about docs without python
 
 _exclude:
   - "{% if 'git' not in components %}.gitattributes{% endif %}"
@@ -65,14 +57,5 @@ _exclude:
   - "{% if 'typescript' not in components %}.prek/hooks/vitest.sh{% endif %}"
   - "{% if 'typescript' not in components %}.prek/hooks/biome.sh{% endif %}"
   - "{% if 'typescript' not in components %}.prek/hooks/biome-format.sh{% endif %}"
-  - "{% if 'docs' not in components %}docs/**{% endif %}"
-  - "{% if 'python' not in components %}docs/how-to/10_python.qmd{% endif %}"
-  - "{% if 'typescript' not in components %}docs/how-to/20_typescript.qmd{% endif %}"
-  - "{% if 'nix' not in components %}docs/how-to/30_nix.qmd{% endif %}"
-  - "{% if 'agents' not in components %}docs/how-to/40_agents.qmd{% endif %}"
-  - "{% if 'python' not in components and 'typescript' not in components and 'nix' not in components %}docs/reference/10_hooks.qmd{% endif %}"
-  - "{% if 'python' not in components %}docs/reference/20_coverage.qmd{% endif %}"
-  - "{% if 'git' not in components %}docs/reference/30_git.qmd{% endif %}"
-  - "{% if 'docs' not in components %}great-docs.yml{% endif %}"
-  - "{% if 'docs' not in components %}python/scripts/coverage_page.py{% endif %}"
+  - "{% if 'python' not in components %}docs/reference/coverage.md{% endif %}"
   - "{% if 'renovate' not in components %}.github/renovate.json{% endif %}"

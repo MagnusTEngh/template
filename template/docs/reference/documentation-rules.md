@@ -1,10 +1,6 @@
----
-title: Rules for Documentation
----
-
 # Rules for Documentation
 
-- Every document belongs to exactly one Diataxis quadrant (how-to, reference, explanation) and lives in the matching folder: steps for a task in `how-to/`, facts to look up in `reference/`, why and how things fit together in `explanation/`. No `tutorials/` yet; add it only when a project needs one.
+- Every document belongs to exactly one Diataxis quadrant (tutorial, how-to, reference, explanation) and lives in the matching folder: a whole task taught start to finish in `tutorials/`, steps for a task in `how-to/`, facts to look up in `reference/`, why and how things fit together in `explanation/`.
 - Every document should have one clear purpose.
 - Use relative links between Markdown files.
 - Include examples only where they improve understanding.

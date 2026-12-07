@@ -1,8 +1,3 @@
----
-title: ADR Index
-guide-section: Explanation
----
-
 # ADR Index
 
 | ADR | Status |
@@ -15,4 +10,4 @@ guide-section: Explanation
 - Accepted: Decision approved
 - Rejected: Decision considered but not adopted
 - Deprecated: No longer relevant
-- Suprecated: Replaced by another ADR
+- Superseded: Replaced by another ADR
