@@ -58,4 +58,7 @@ _exclude:
   - "{% if 'typescript' not in components %}.prek/hooks/biome.sh{% endif %}"
   - "{% if 'typescript' not in components %}.prek/hooks/biome-format.sh{% endif %}"
   - "{% if 'python' not in components %}docs/reference/coverage.md{% endif %}"
+  - "{% if 'python' not in components %}docs/reference/api/python.md{% endif %}"
+  - "{% if 'nix' not in components %}docs/reference/api/nix.md{% endif %}"
+  - "{% if 'python' not in components and 'nix' not in components %}docs/reference/api/index.md{% endif %}"
   - "{% if 'renovate' not in components %}.github/renovate.json{% endif %}"

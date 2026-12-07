@@ -17,3 +17,8 @@ nav = [
 
 [project.markdown_extensions]
 pymdownx.snippets.base_path = "."
+{%- if 'python' in components %}
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["python/src"]
+{%- endif %}
