@@ -1,14 +1,9 @@
----
-title: ADR-NNNN Decision Title
-guide-section: Explanation
----
-
 # ADR-NNNN: Decision Title
 
 - Status: Proposed
 - Date: YYYY-MM-DD
-- Deciders: 
-- Related: 
+- Deciders:
+- Related:
 
 ## Context
 
@@ -36,15 +31,15 @@ Description and why it was not chosen.
 
 ### Positive
 
-- 
+-
 
 ### Negative
 
-- 
+-
 
 ### Risks
 
-- 
+-
 
 ## References
 

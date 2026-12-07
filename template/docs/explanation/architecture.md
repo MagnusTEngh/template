@@ -1,8 +1,3 @@
----
-title: Architecture Overview
-guide-section: Explanation
----
-
 # Architecture Overview
 
 ## Purpose
