@@ -12,12 +12,14 @@ OUT = Path("../.generated/api-python.md")
 
 
 def module_block(name: str, is_package: bool) -> str:
+    """Render one `:::` block, with submodules shown for packages."""
     if not is_package:
         return f"::: {name}"
     return f"::: {name}\n    options:\n      show_submodules: true"
 
 
 def main() -> int:
+    """Write the fragment and return an exit code."""
     blocks = []
     if SRC.is_dir():
         for entry in sorted(SRC.iterdir()):
