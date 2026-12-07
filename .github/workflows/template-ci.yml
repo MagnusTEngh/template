@@ -95,7 +95,7 @@ jobs:
         working-directory: generated
         run: |
           grep -q "TOTAL" site/reference/coverage/index.html
-          grep -q "main()" site/reference/api/python/index.html
+          grep -q "main.main" site/reference/api/python/index.html
           grep -q "Print the hello greeting." site/reference/api/python/index.html
 
   docs-minimal:
