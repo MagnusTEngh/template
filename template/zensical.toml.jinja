@@ -11,6 +11,23 @@ nav = [
 {%- if 'python' in components %}
     "reference/coverage.md",
 {%- endif %}
+{%- if 'python' in components or 'nix' in components %}
+    "reference/api/index.md",
+{%- if 'python' in components %}
+    "reference/api/python.md",
+{%- endif %}
+{%- if 'nix' in components %}
+    "reference/api/nix.md",
+{%- endif %}
+{%- endif %}
   ] },
   { "Explanation" = ["explanation/index.md", "explanation/architecture.md", "explanation/decisions/index.md", "explanation/decisions/template.md"] },
 ]
+
+[project.markdown_extensions]
+pymdownx.snippets.base_path = "."
+{%- if 'python' in components %}
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["python/src"]
+{%- endif %}
