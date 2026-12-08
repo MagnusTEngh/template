@@ -91,6 +91,14 @@ jobs:
         working-directory: generated
         run: uv --project python run --all-groups zensical build --clean
 
+      - name: Assert custom stylesheets are published and referenced
+        working-directory: generated
+        run: |
+          test -f site/stylesheets/extra.css
+          test -f site/stylesheets/extra.js
+          grep -q "stylesheets/extra.css" site/index.html
+          grep -q "stylesheets/extra.js" site/index.html
+
       - name: Assert coverage table and Python API page
         working-directory: generated
         run: |
@@ -127,3 +135,11 @@ jobs:
         run: |
           test ! -e site/reference/coverage
           test ! -e site/reference/api
+
+      - name: Assert custom stylesheets are published without python
+        working-directory: minimal
+        run: |
+          test -f site/stylesheets/extra.css
+          test -f site/stylesheets/extra.js
+          grep -q "stylesheets/extra.css" site/index.html
+          grep -q "stylesheets/extra.js" site/index.html
