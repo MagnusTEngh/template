@@ -7,7 +7,7 @@ How to add project-specific styling and scripting to the docs site.
 - `docs/stylesheets/extra.css` for styles. Empty by default; nothing there changes the theme.
 - `docs/stylesheets/extra.js` for scripts. Empty by default.
 
-Both are already loaded by Zensical through `extra_css` and `extra_js` in `zensical.toml`. Paths in those lists are relative to `docs/`.
+Both are already loaded by Zensical through `extra_css` and `extra_javascript` in `zensical.toml`. Paths in those lists are relative to `docs/`.
 
 To add another stylesheet, append it to the list:
 
