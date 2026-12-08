@@ -35,6 +35,8 @@ Adds AGENTS.md boilerplate and instructions for installing agent skills with `np
 
 Always included: a [Diataxis](https://diataxis.fr/)-structured docs/ folder built with [Zensical](https://zensical.org/). The quadrants are `tutorials/` (whole tasks taught start to finish), `how-to/` (task steps), `reference/` (lookup facts such as the glossary and coverage), and `explanation/` (architecture and ADRs). If agents are included, AGENTS.md points agents at the docs/ conventions to follow when maintaining it.
 
+Custom CSS goes in `docs/stylesheets/extra.css` and JS in `docs/stylesheets/extra.js`; both are generated empty and only change the site once you fill them in (see `docs/how-to/customize-appearance.md`).
+
 The docs site is built by the `Docs` workflow and published to `https://<owner>.github.io/<repo>/`.
 
 Generators write Markdown fragments into the gitignored `.generated/` directory at the repo root; static pages pull them in with the Snippets extension (`--8<--`). The Python coverage page embeds the full per-file coverage table, and API reference pages are generated automatically (Python from docstrings via mkdocstrings, Nix from RFC 145 doc comments via nixdoc). Each active language owns one coverage section and one API page; a new language needs one generator step in `docs.yml`, one API page, plus nav and `exclude_docs` entries.
