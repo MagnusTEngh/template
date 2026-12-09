@@ -1,6 +1,6 @@
 _subdirectory: template
 _min_copier_version: "9.0.0"
-templates_suffix: ".jinja"
+_templates_suffix: ".jinja"
 
 project_name:
   type: str
