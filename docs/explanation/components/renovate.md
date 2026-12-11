@@ -1,19 +1,14 @@
 # Renovate Component
 
-The Renovate component configures automated dependency updates for generated projects through `.github/renovate.json`.
+The Renovate component configures automated dependency updates for generated projects through `.github/renovate.json`, rendered from [`template/.github/renovate.json.jinja`](../../../template/.github/renovate.json.jinja). Grouping, scheduling, and range handling are configured in that file; this page explains the shape of the decisions.
 
-## What it generates
+## Managers follow components
 
-A Renovate config that:
-
-- Enables only the managers the project actually uses: `github-actions` always; `npm`, `pip`, `dockerfile`, `docker-compose` as managers; `flake` when the Nix component is selected.
-- Groups updates into a single "all dependencies" PR (plus per-ecosystem groups for Nix and Python), with `rangeStrategy: bump` so lockfiles and ranges move together.
-- Schedules PRs outside working hours (`after 10pm every weekday`), rebases when the base branch moves, labels PRs `dependencies`, and enables vulnerability alerts.
-- Runs lockfile maintenance nightly (`before 5am every weekday`).
+The config enables only the managers the project actually uses: `github-actions` always, the ecosystem managers with their components (`npm`, `pip`, `dockerfile`, `docker-compose`), and `flake` when the Nix component is selected. Updates are grouped into a single PR (plus per-ecosystem groups for Nix and Python) so dependency maintenance stays reviewable.
 
 ## Update levels
 
-The `renovate_level` question switches the automerge posture in the generated config:
+The `renovate_level` question switches the automerge posture:
 
 | Level | Behavior |
 |---|---|
@@ -30,8 +25,8 @@ The generated CI runs the same hooks locally and in CI (prek per component, test
 ## Design notes
 
 - Renovate is configured per-project in the generated repo rather than shared org settings, so the config travels with the project and is versioned by `copier update`.
-- `renovate.json` is excluded from Renovate's own scanning (`ignorePaths`) to avoid recursive updates.
 
 ## Related
 
 - [How-to: change the Renovate level](../../how-to/change-renovate-level.md)
+- [Nix component](nix.md) — where the `flake` manager comes from.

@@ -1,17 +1,11 @@
 # Copier Questions
 
-All questions are defined in `copier.yml` at the repository root.
-
-| Question | Variable | Type | Default | Values |
-|---|---|---|---|---|
-| What is your project name? | `project_name` | str | — | free text |
-| Which components should be included? | `components` | multiselect | all of them | `git`, `nix`, `python`, `typescript`, `agents`, `renovate` |
-| Renovate update level | `renovate_level` | choice | `minimal` | `minimal`, `patch`, `minor`, `yolo` |
+The questions — their types, defaults, and choices — are defined in [`copier.yml`](../../copier.yml), which is the source of truth. In short: `project_name` (free text), `components` (multiselect: `git`, `nix`, `python`, `typescript`, `agents`, `renovate`, all enabled by default), and `renovate_level` (`minimal`, `patch`, `minor`, `yolo`, default `minimal`).
 
 ## Behavior derived from answers
 
 - `components` drives the `_exclude` list, which removes every file belonging to unselected components — including the docs pages for their API and coverage.
-- `renovate_level` switches the automerge settings in `.github/renovate.json`.
+- `renovate_level` switches the automerge settings in `.github/renovate.json` (see [../explanation/components/renovate.md](../explanation/components/renovate.md)).
 - `project_name` is rendered into the README title, `python/pyproject.toml`, `ts/package.json` (lowercased, hyphenated), the flake description, and the devshell name.
 
 ## Answers file

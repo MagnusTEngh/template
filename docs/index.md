@@ -23,4 +23,6 @@ The folders follow [Diataxis](https://diataxis.fr/):
 - `reference/` — facts to look up: components, questions, workflows, file layout.
 - `explanation/` — why and how each part of the template works.
 
-Each folder has an `index.md` summarizing its contents. Follow the same rules as generated projects: see `template/docs/reference/documentation-rules.md` for the conventions this documentation follows.
+Each folder has an `index.md` summarizing its contents.
+
+The documentation rules generated projects follow (see `template/docs/reference/documentation-rules.md`) apply to this documentation too: one purpose per document, relative links, and no duplication of facts that have a primary source — link to the file or page that owns the fact instead.

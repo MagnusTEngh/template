@@ -11,18 +11,11 @@ The Python component generates a uv-based project entirely under `python/`, so P
 
 ## Quality gates, all wired three ways
 
-The same checks run locally (prek hooks), at pre-commit in CI, and as separate workflow jobs:
-
-| Tool | Hook | Role |
-|---|---|---|
-| ty | `ty` | static type checking |
-| pytest | `pytest` | tests, run at the pre-push stage and in the Checks & Coverage workflow |
-| ruff | `ruff` | linting, with pydocstyle (Google convention) enforced via the `D` rules |
-| ruff-format | `ruff-format` | formatting |
+ty, pytest, ruff (with Google-convention pydocstyle), and ruff-format each exist as a prek hook script, a CI job, and a pre-commit/push stage in the Checks & Coverage workflow — the same command everywhere. The hook-to-component mapping is in the [components reference](../../reference/components.md); why the hooks are shaped this way is in [prek hooks](../prek.md).
 
 ## Coverage
 
-Branch coverage over `src/`, `show_missing` on, `fail_under = 80`. The pytest addopts always produce terminal and HTML reports; CI appends a Markdown summary to the run page, uploads the HTML report as an artifact on PRs, and the Docs workflow publishes the full report under the site with the coverage table page linking to it.
+Branch coverage over `src/` with a hard threshold, configured in `python/pyproject.toml` (see [the template source](../../../template/python/pyproject.toml.jinja)). CI appends a Markdown summary to the run page, uploads the HTML report as an artifact on PRs, and the Docs workflow publishes the full report under the site with the coverage table page linking to it.
 
 ## Workflow integration
 

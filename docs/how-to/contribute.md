@@ -36,7 +36,7 @@ uv run --project python prek run -a
 uvx zensical build --clean
 ```
 
-Template CI runs the full matrix on every pull request — all components (Python env, Nix flake check/build, prek, docs with generated fragments, custom stylesheet assertions) plus a docs-only build with just the Git component. Local checks are for fast feedback; CI is the gate.
+Local checks are for fast feedback; Template CI is the gate — see [../explanation/continuous-integration.md](../explanation/continuous-integration.md) for what it verifies and why.
 
 Also generate with a minimal component set when you touch exclusions or docs:
 

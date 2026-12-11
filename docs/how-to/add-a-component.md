@@ -30,6 +30,8 @@ Follow [add-a-prek-hook.md](add-a-prek-hook.md): a script under `template/.prek/
 - If the component has a build or test step, extend the `generate` job in `.github/workflows/template-ci.yml` and list the component in its `--data components=[...]` argument.
 - If it is optional for docs, extend the `docs-minimal` job assertions the same way.
 
+Why Template CI works this way: [../explanation/continuous-integration.md](../explanation/continuous-integration.md).
+
 ## 6. Update Renovate (if it has dependencies)
 
 Add the manager to `enabledManagers` and a package rule in `template/.github/renovate.json.jinja`, guarded by `{% if '<name>' in components %}`.

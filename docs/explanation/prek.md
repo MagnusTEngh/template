@@ -5,7 +5,7 @@ The template standardizes on [Prek](https://github.com/prek/prek), a pre-commit 
 ## The structure
 
 - **One config**: the generated `.pre-commit-config.yaml` declares all hooks as `local` hooks pointing at scripts in `.prek/hooks/`.
-- **One script per hook**: `.prek/hooks/<tool>.sh` invokes the tool with the project's runner (`uv run ...` for Python tools, direct binary calls for Nix tools, npm scripts for TypeScript tools).
+- **One script per hook**: `.prek/hooks/<tool>.sh` invokes the tool with the project's runner, so tool versions are owned by the project's dependency managers rather than the hook config.
 - **Groups**: every hook is tagged with a `groups` value — the owning component, or `always` for markdownlint. This is the key to running the same config selectively: `prek run -a` runs everything, `prek run -a --group nix` runs one component's hooks, `prek run -a nixfmt` runs a single hook.
 - **Component conditioning**: hook entries are wrapped in `{% if '<component>' in components %}` blocks, so a project with fewer components gets a smaller config.
 

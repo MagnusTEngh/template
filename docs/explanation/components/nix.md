@@ -14,9 +14,7 @@ The devshell deliberately does not manage Python dependencies: the Python compon
 
 ## Hooks and CI
 
-- Prek hooks: `nixfmt` (format), `statix` (lint), `deadnix` (dead code) — each a thin script calling the tool, runnable per component via `prek run -a --group nix`.
-- `prek.yml` runs the three hooks as separate CI jobs, each installing Nix first.
-- Template CI goes further: `nix flake check`, `nix flake show`, and `nix build` of the generated flake, plus `nixdoc` for the Nix API docs fragment.
+The component's hooks (`nixfmt`, `statix`, `deadnix`) are tagged `groups: [nix]`, so they run as one unit per component ([components reference](../../reference/components.md), [prek hooks](../prek.md)). Template CI additionally runs `nix flake check`, `nix build`, and `nixdoc` for the Nix API docs fragment; see [continuous integration](../continuous-integration.md).
 
 ## Renovate integration
 

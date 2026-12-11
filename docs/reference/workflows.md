@@ -1,18 +1,19 @@
 # Workflows
 
+The workflow files are the source of truth for what each workflow does; this page says where to look. For the design rationale, see [../explanation/continuous-integration.md](../explanation/continuous-integration.md).
+
 ## This repository
 
-`template-ci.yml` (Template CI) runs on pushes and pull requests to `main` and via `workflow_dispatch`, with two jobs:
-
-- **Generate and check with all components** — installs Copier and Nix, generates a project with every component into `generated/`, commits it, then verifies: `uv sync --all-groups`, `npm install`, `nix flake check` and `nix build`, `prek run -a`, docs fragments (coverage, Python API via `gen_api_python.py`, Nix API via `nixdoc`), a full Zensical docs build, and assertions that the custom stylesheets, coverage table, and Python API page are present in the built site.
-- **Docs without optional components** — generates with `components=["git"]` only, builds the docs with `uvx zensical build --clean`, and asserts the coverage and API pages are absent while the custom stylesheets are still published.
+| Workflow | File | Purpose |
+|---|---|---|
+| Template CI | [template-ci.yml](../../.github/workflows/template-ci.yml) | Generates projects (all components, and Git-only) and verifies them end to end |
 
 ## Generated projects
 
-| Workflow | Generated when | What it does |
-|---|---|---|
-| `docs.yml` (Docs) | always | Generates docs fragments (coverage, Python/Nix API), builds the Zensical site, publishes to GitHub Pages on `main` |
-| `prek.yml` (Prek Hooks) | Python or TypeScript selected | One job per hook: markdownlint always, plus nix, Python, and TypeScript jobs per component |
-| `tests.yml` (Checks & Coverage) | Python selected | `uv sync`, prek Python group (lint at pre-commit stage, tests at pre-push stage), coverage summary on the run page, `coverage-html` artifact |
+| Workflow | Template file | Generated when | Purpose |
+|---|---|---|---|
+| Docs | [docs.yml.jinja](../../template/.github/workflows/docs.yml.jinja) | always | Generates docs fragments, builds the Zensical site, deploys to Pages |
+| Prek Hooks | [prek.yml.jinja](../../template/.github/workflows/prek.yml.jinja) | Python or TypeScript | One CI job per prek hook |
+| Checks & Coverage | [tests.yml.jinja](../../template/.github/workflows/tests.yml.jinja) | Python | Lint at pre-commit stage, tests at pre-push stage, coverage summary and artifact |
 
 The `prek.yml` jobs intentionally mirror the hook scripts in `.prek/hooks/`, so a hook behaves the same locally, at pre-commit, and in CI.

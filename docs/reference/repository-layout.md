@@ -5,9 +5,11 @@
 ```
 .
 ├── AGENTS.md                  # contributor rules for agents and humans
+├── CONTRIBUTING.md            # pointer to the contributor guide
 ├── copier.yml                 # questions, defaults, _exclude rules, tasks
 ├── README.md                  # component documentation
 ├── docs/                      # documentation for the template itself (Diataxis)
+├── zensical.toml              # builds docs/ into a local preview site
 ├── .github/workflows/
 │   └── template-ci.yml        # generates and verifies projects
 └── template/                  # everything a generated project receives
@@ -27,23 +29,6 @@
 
 `.jinja` files are rendered with the answers; files without the suffix are copied verbatim. `{{ _copier_conf.answers_file }}.jinja` writes `.copier-answers.yml`.
 
-## A generated project (all components)
+## A generated project
 
-```
-.
-├── .copier-answers.yml        # template source, version, answers
-├── .pre-commit-config.yaml    # prek hooks for selected components
-├── .prek/hooks/               # hook scripts
-├── .gitattributes, .gitmessage
-├── AGENTS.md
-├── README.md, zensical.toml
-├── flake.nix
-├── python/                    # src/, tests/, scripts/, pyproject.toml
-├── ts/                        # src/, tests/, package.json, configs
-├── docs/                      # tutorials/, how-to/, reference/, explanation/
-└── .github/
-    ├── workflows/             # docs.yml, prek.yml, tests.yml
-    └── renovate.json
-```
-
-Files belonging to unselected components are excluded by `copier.yml`; the Docs component is always present. See [components.md](components.md) for the per-component file list.
+A generated project's layout is the sum of its selected components — see [components.md](components.md) for the per-component file list and [copier-questions.md](copier-questions.md) for what is always generated. The [migration tutorial](../tutorials/migrate-an-existing-repo.md) walks through the layout in practice.

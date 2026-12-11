@@ -4,20 +4,17 @@ CI exists at two levels: the template verifies itself by generating and checking
 
 ## Template CI (this repository)
 
-`.github/workflows/template-ci.yml` is the template's safety net. It does not test the template files directly; it tests the projects they produce.
-
-- **All-components job** — generates a project with every component enabled, commits it, and then verifies it the way a user would experience it: the Python environment syncs, the TypeScript dependencies install, the Nix flake evaluates and builds (`nix flake check`, `nix build`), every prek hook passes, the docs fragments generate, the docs site builds, and assertions confirm the custom stylesheets, the coverage table, and the Python API page actually appear in the built HTML.
-- **Docs-minimal job** — generates with only the Git component and asserts the docs still build and that the language-specific pages are absent. This catches the failure mode where docs pages depend on components the project does not have.
+`.github/workflows/template-ci.yml` is the template's safety net. It does not test the template files directly; it tests the projects they produce, in two jobs: one generates a project with every component and verifies it the way a user would experience it, the other generates with only the Git component and asserts the docs still build while the language-specific pages are absent. See [the workflow file](../../.github/workflows/template-ci.yml) for the exact steps and assertions.
 
 Because the generation uses the checked-out working tree, a pull request is validated against the exact files it changes — the PR is effectively a trial run of the template.
 
 ## Workflows a generated project receives
 
-Three workflows are generated conditionally (see [workflows reference](../reference/workflows.md)):
+Three workflows are generated conditionally; the [workflows reference](../reference/workflows.md) links each to its template file:
 
-- **Docs** — always. Generates the fragments, builds with Zensical, deploys to Pages from `main`.
-- **Prek Hooks** — with Python or TypeScript. One job per hook, each the same command as the local hook script.
-- **Checks & Coverage** — with Python. Sync, staged prek (lint at pre-commit, tests at pre-push), coverage summary and HTML artifact.
+- **Docs** — always.
+- **Prek Hooks** — with Python or TypeScript.
+- **Checks & Coverage** — with Python.
 
 ## The design idea
 

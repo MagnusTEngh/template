@@ -4,7 +4,7 @@ The TypeScript component generates an npm-based project entirely under `ts/`, mi
 
 ## Layout
 
-- `ts/package.json` — private ESM package named after the project (lowercased, hyphenated), with scripts: `typecheck`, `test`, `lint`, `format`, `format:check`.
+- `ts/package.json` — private ESM package named after the project (lowercased, hyphenated), with scripts for typecheck, test, lint, and format (see [the template source](../../../template/ts/package.json.jinja)).
 - `ts/src/index.ts`, `ts/tests/index.test.ts` — placeholders to replace.
 - `ts/tsconfig.json`, `ts/vitest.config.ts`, `ts/biome.json` — tool configuration, copied verbatim.
 
@@ -16,11 +16,11 @@ The TypeScript component generates an npm-based project entirely under `ts/`, mi
 
 ## Hooks and CI
 
-Prek hooks `tsc`, `vitest`, `biome-lint`, and `biome-format` are tagged `groups: [typescript]` and run as four separate jobs in the generated `prek.yml` (Node 22). The Checks & Coverage workflow installs npm dependencies and covers the TypeScript side when Python is also selected; Template CI runs `npm install` and the full hook set in the all-components matrix.
+The component's hooks (`tsc`, `vitest`, `biome-lint`, `biome-format`) run as separate CI jobs (Node 22) that mirror the local prek hooks one-to-one; the mapping is in the [components reference](../../reference/components.md). Template CI exercises the TypeScript side in the all-components matrix.
 
 ## Renovate integration
 
-The `npm` manager is enabled in `.github/renovate.json` for all projects with the manager configured; TypeScript dependencies therefore arrive as grouped update PRs like everything else.
+The `npm` manager is enabled in `.github/renovate.json`, so TypeScript dependencies arrive as grouped update PRs like everything else.
 
 ## Design notes
 

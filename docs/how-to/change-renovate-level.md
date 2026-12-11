@@ -18,7 +18,7 @@ Copier re-renders `.github/renovate.json` with the new automerge settings.
 git diff .github/renovate.json
 ```
 
-`minimal` sets `"automerge": false`; `patch` and `minor` enable automerge with a lower PR priority; `yolo` enables automerge at full priority. The `lockFileMaintenance` block follows the same split.
+What each level changes is described in [../explanation/components/renovate.md](../explanation/components/renovate.md).
 
 ## 3. Commit
 
