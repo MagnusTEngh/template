@@ -1,0 +1,40 @@
+[project]
+site_name = "Template"
+nav = [
+  { "Home" = "docs/index.md" },
+  { "Tutorials" = ["docs/tutorials/index.md", "docs/tutorials/create-a-new-repo.md", "docs/tutorials/migrate-an-existing-repo.md"] },
+  { "How-to guides" = [
+    "docs/how-to/index.md",
+    "docs/how-to/update-a-project.md",
+    "docs/how-to/change-components.md",
+    "docs/how-to/change-renovate-level.md",
+    "docs/how-to/customize-after-generation.md",
+    "docs/how-to/contribute.md",
+    "docs/how-to/add-a-component.md",
+    "docs/how-to/add-a-prek-hook.md",
+    "docs/how-to/release-a-version.md",
+  ] },
+  { "Reference" = [
+    "docs/reference/index.md",
+    "docs/reference/components.md",
+    "docs/reference/copier-questions.md",
+    "docs/reference/workflows.md",
+    "docs/reference/repository-layout.md",
+  ] },
+  { "Explanation" = [
+    "docs/explanation/index.md",
+    "docs/explanation/copier.md",
+    "docs/explanation/components/git.md",
+    "docs/explanation/components/agents.md",
+    "docs/explanation/components/docs.md",
+    "docs/explanation/components/nix.md",
+    "docs/explanation/components/python.md",
+    "docs/explanation/components/typescript.md",
+    "docs/explanation/components/renovate.md",
+    "docs/explanation/prek.md",
+    "docs/explanation/continuous-integration.md",
+  ] },
+]
+
+[project.markdown_extensions]
+pymdownx.snippets.base_path = "."
