@@ -1,24 +1,17 @@
-# Contribute to the template
+# Contribute to the Template
 
-This is the contributor guide for the template repository. Repository rules from `AGENTS.md` apply to all contributions.
+Contributor guide for the template repository. The working rules live in `AGENTS.md` at the repository root — the source of truth: branches and PRs for all changes, separate commits per task, no destructive Git actions, ask before impactful decisions.
 
 ## Repository layout
 
 - `copier.yml` — questions, defaults, and the `_exclude` rules that toggle components.
 - `template/` — everything a generated project receives (`.jinja` files are rendered, the rest copied verbatim).
-- `.github/workflows/template-ci.yml` — generates projects with all components and with Git only, and verifies them.
-- `docs/` — this documentation, for the template itself (not copied into generated projects).
-- `README.md` — documents the components; keep it in sync when they change.
-
-## Workflow
-
-- Work on a branch and open a pull request; do not push directly to `main`.
-- Use separate commits per task and no destructive Git actions.
-- Ask before making impactful decisions.
+- `.github/workflows/template-ci.yml` — generates and verifies projects; see [../explanation/continuous-integration.md](../explanation/continuous-integration.md).
+- `docs/` — documentation for the template itself (not copied into generated projects).
 
 ## Test your changes locally
 
-Generate a project from your working tree (no push needed) and run the same checks as Template CI:
+Generate a project from your working tree (no push needed) and exercise what your change affects:
 
 ```bash
 cd /path/to/template-repo
@@ -28,36 +21,10 @@ uvx copier copy --trust --defaults \
   . /tmp/template-test
 ```
 
-Then, in `/tmp/template-test`, exercise what your change affects:
+Then, in `/tmp/template-test`, run the checks for the components involved — for example `uv sync --all-groups` in `python/`, `uvx prek run -a`, and `uvx zensical build --clean`. Also generate with `--data 'components=["git"]'` when you touch exclusions or docs.
 
-```bash
-cd /tmp/template-test/python && uv sync --all-groups
-uv run --project python prek run -a
-uvx zensical build --clean
-```
+Local checks are for fast feedback; Template CI is the gate.
 
-Local checks are for fast feedback; Template CI is the gate — see [../explanation/continuous-integration.md](../explanation/continuous-integration.md) for what it verifies and why.
+## Documentation
 
-Also generate with a minimal component set when you touch exclusions or docs:
-
-```bash
-uvx copier copy --trust --defaults \
-  --data project_name="min" --data 'components=["git"]' \
-  . /tmp/template-min
-```
-
-## Preview this documentation
-
-```bash
-uvx zensical serve
-```
-
-from the repository root; `site/` is gitignored.
-
-## Documentation rules
-
-Put new documents in the Diataxis quadrant matching their single purpose (`tutorials/`, `how-to/`, `reference/`, `explanation/`), add them to that quadrant's `index.md`, and follow the conventions in `template/docs/reference/documentation-rules.md`.
-
-## Commit style
-
-Short imperative subjects such as `Add Python component docs`; separate commits per task.
+Preview these docs with `uvx zensical serve` from the repository root. Put new documents in the Diataxis quadrant matching their single purpose, add them to that quadrant's `index.md`, and link to primary sources instead of restating them.

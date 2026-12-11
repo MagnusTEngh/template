@@ -1,12 +1,12 @@
 # How the Copier Template Works
 
-The template is a [Copier](https://copier.readthedocs.io/) template. Copier renders `template/` with your answers and can later re-apply template changes to the generated project, which is the reason this repository exists in this shape.
+The template is a [Copier](https://copier.readthedocs.io/) template. Copier renders `template/` with your answers and can later re-apply template changes to the generated project — the reason this repository exists in this shape.
 
 ## The pieces
 
-- **`copier.yml`** — defines the questions (`project_name`, `components`, `renovate_level`), the defaults, and three special sections: `_subdirectory: template` (the content root), `_templates_suffix: .jinja` (which files get rendered), and one post-generation `_task` that runs `git init` when the Git component is selected.
+- **`copier.yml`** — the questions (`project_name`, `components`, `renovate_level`), the defaults, and three special sections: `_subdirectory: template` (the content root), `_templates_suffix: .jinja` (which files get rendered), and one post-generation `_task` that runs `git init` when the Git component is selected.
 - **`template/`** — everything a generated project receives. Files ending in `.jinja` are rendered as Jinja templates; everything else is copied byte-for-byte.
-- **`_exclude`** — the component toggle mechanism. Instead of separate template branches, every component-owned file has an exclusion rule like `{% if 'python' not in components %}python/**{% endif %}`. Selecting fewer components simply excludes more paths, including the docs pages that depend on them. This keeps one code path and makes `copier update` able to add a component back later by re-rendering with different answers.
+- **`_exclude`** — the component toggle mechanism. Instead of separate template branches, every component-owned file has an exclusion rule like `{% if 'python' not in components %}python/**{% endif %}`. Selecting fewer components simply excludes more paths, including the docs pages that depend on them — one code path, and `copier update` can add a component back later by re-rendering with different answers.
 - **`.copier-answers.yml`** — written into every generated project with the source path, the template version, and the answers. It is what turns a one-shot scaffold into a long-lived relationship.
 
 ## Why Copier instead of a GitHub template repository
@@ -19,7 +19,7 @@ The trade-off: generated projects must keep `.copier-answers.yml` committed, tem
 
 - Components are independent and toggleable because exclusion is per-path; adding a component means adding files plus exclusion rules, not touching other components.
 - Docs are always included because every project needs documentation, and the docs pages adapt through Jinja conditionals instead of exclusions.
-- The template must keep generated files in a shape projects can live with: anything a project customizes heavily will produce update conflicts, so the template favors small, declarative files (`pyproject.toml`, `renovate.json`, hook scripts) over large generated code.
+- The template favors small, declarative files (`pyproject.toml`, `renovate.json`, hook scripts) over large generated code, because anything a project customizes heavily will produce update conflicts.
 
 ## Related
 

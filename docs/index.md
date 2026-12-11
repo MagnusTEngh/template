@@ -16,13 +16,6 @@ The template is a [Copier](https://copier.readthedocs.io/) template that generat
 
 ## Structure
 
-The folders follow [Diataxis](https://diataxis.fr/):
+The folders follow [Diataxis](https://diataxis.fr/): `tutorials/` (whole tasks taught start to finish), `how-to/` (steps for one operation), `reference/` (facts to look up), and `explanation/` (why and how the parts fit together). Each has an `index.md` summarizing its contents.
 
-- `tutorials/` — whole tasks taught start to finish, assuming no prior knowledge.
-- `how-to/` — steps for one operation at a time.
-- `reference/` — facts to look up: components, questions, workflows, file layout.
-- `explanation/` — why and how each part of the template works.
-
-Each folder has an `index.md` summarizing its contents.
-
-The documentation rules generated projects follow (see `template/docs/reference/documentation-rules.md`) apply to this documentation too: one purpose per document, relative links, and no duplication of facts that have a primary source — link to the file or page that owns the fact instead.
+The documentation rules generated projects follow (see `template/docs/reference/documentation-rules.md`) apply here too: one purpose per document, relative links, and no duplication of facts that have a primary source — link to the file or page that owns the fact instead.
