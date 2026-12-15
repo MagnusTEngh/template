@@ -18,9 +18,16 @@
         pkgs: with pkgs; [
           uv
           nodejs
+          statix
+          deadnix
         ];
 {% else %}
-      commonPackages = pkgs: with pkgs; [ uv ];
+      commonPackages =
+        pkgs: with pkgs; [
+          uv
+          statix
+          deadnix
+        ];
 {% endif %}
     in
     {
