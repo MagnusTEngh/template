@@ -33,7 +33,7 @@ Adds Git configuration files including `.gitattributes` for file handling and `.
 
 ### Agents
 
-Adds AGENTS.md boilerplate and instructions for installing agent skills with `npx` and `gh`.
+Adds AGENTS.md boilerplate and instructions for installing agent skills with `npx` and `gh`. Generated projects symlink `.claude` to `.agents/` so Claude Code reads the same agent files.
 
 ### Docs
 
