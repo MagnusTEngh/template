@@ -2,6 +2,10 @@
 
 Repository template for projects.
 
+## Documentation
+
+Documentation for the template itself lives in [`docs/`](docs/index.md), organized by [Diataxis](https://diataxis.fr/): [tutorials](docs/tutorials/index.md) (create a new repo, migrate an existing one), [how-to guides](docs/how-to/index.md) (update projects, change components, contribute), [reference](docs/reference/index.md), and [explanations](docs/explanation/index.md) of each part. Preview locally with `uvx zensical serve` from the repository root.
+
 ## Template CI
 
 `.github/workflows/template-ci.yml` generates this repository as a new project with **all components enabled** and verifies that:
