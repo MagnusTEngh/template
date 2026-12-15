@@ -52,8 +52,8 @@ This provides all the tools and dependencies defined in `flake.nix`.
 Nix tools:
 
 - **Format**: `nix fmt`
-- **Lint**: `nix run nixpkgs/statix -- check`
-- **Dead code check**: `nix run nixpkgs/deadnix -- .`
+- **Lint**: `nix run nixpkgs#statix -- check`
+- **Dead code check**: `nix run nixpkgs#deadnix -- .`
 
 {%- endif %}
 {%- if 'git' in components %}
