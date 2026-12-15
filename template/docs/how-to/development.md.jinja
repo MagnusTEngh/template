@@ -99,7 +99,7 @@ cp -r /tmp/mattpocock-skills/.agents/skills/<skill-name> .agents/skills/
 - Copy only the skills you need; each skill is a self-contained folder with a `SKILL.md`
 - Update by re-copying the skill folder from the upstream repo
 
-Skills are installed to `.agents/skills/` and configured via `AGENTS.md`.
+Skills are installed to `.agents/skills/` and configured via `AGENTS.md`. The project root also has a `.claude` symlink to `.agents/`, so Claude Code reads the same skills and files without duplication.
 
 ### Task Tracking
 

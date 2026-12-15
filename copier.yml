@@ -37,6 +37,11 @@ _tasks:
     when: "{% if 'git' in components %}true{% endif %}"
     help: Initialize git repository if not already present
 
+  - command: |
+      [ -e .claude ] || [ -L .claude ] || ln -s .agents .claude
+    when: "{% if 'agents' in components %}true{% endif %}"
+    help: Symlink .claude to .agents so Claude Code reads the same agent files
+
 _exclude:
   - "{% if 'git' not in components %}.gitattributes{% endif %}"
   - "{% if 'git' not in components %}.gitmessage{% endif %}"

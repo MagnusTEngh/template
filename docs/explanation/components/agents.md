@@ -4,7 +4,7 @@ The Agents component scaffolds a repository for AI coding agents alongside human
 
 ## Why it is a component
 
-Not every project wants agent scaffolding committed, and the file is opinionated — it encodes a preferred contribution workflow. Skills are never bundled: they are installed on demand per project, keeping the template free of vendored third-party content (`markdownlint` excludes `.agents/` for the same reason).
+Not every project wants agent scaffolding committed, and the file is opinionated — it encodes a preferred contribution workflow. Skills are never bundled: they are installed on demand per project, keeping the template free of vendored third-party content (`markdownlint` excludes `.agents/` for the same reason). The generation tasks also symlink `.claude` to `.agents/` so Claude Code reads the same agent files through one canonical, tool-neutral directory.
 
 ## Related
 
