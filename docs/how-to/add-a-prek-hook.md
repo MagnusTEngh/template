@@ -8,7 +8,7 @@ Create `template/.prek/hooks/<hook>.sh`, executable, calling the tool the way CI
 
 ## 2. Register it in the pre-commit config
 
-Add an entry to `template/.pre-commit-config.yaml.jinja` inside the component's `{% if ... %}` block, or unguarded if it applies always (markdownlint is the always-on example):
+Add an entry to `template/.pre-commit-config.yaml.jinja` inside the component's `{% if ... %}` block, or unguarded if it applies always (markdownlint and `llms-txt` are the always-on examples):
 
 ```yaml
       - id: <hook>

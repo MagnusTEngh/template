@@ -34,6 +34,15 @@ jobs:
             --data 'components=["git","nix","python","typescript","agents","renovate"]' \
             "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/generated"
 
+      - name: Assert docs index for LLMs lists every page
+        working-directory: generated
+        run: |
+          uv run --no-project --with pyyaml .prek/hooks/llms-txt.py --check
+          find docs -name '*.md' ! -name adr-template.md -printf '%P\n' | while read -r page; do
+            grep -qF "]($page): " docs/llms.txt || { echo "$page is not indexed"; exit 1; }
+          done
+          grep -qF "docs/llms.txt" AGENTS.md
+
       - name: Commit generated project
         working-directory: generated
         run: |
@@ -192,6 +201,22 @@ jobs:
             --data project_name="template-min" \
             --data 'components=["git"]' \
             "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/minimal"
+
+      - name: Assert docs index for LLMs without optional pages
+        working-directory: minimal
+        run: |
+          uv run --no-project --with pyyaml .prek/hooks/llms-txt.py --check
+          find docs -name '*.md' ! -name adr-template.md -printf '%P\n' | while read -r page; do
+            grep -qF "]($page): " docs/llms.txt || { echo "$page is not indexed"; exit 1; }
+          done
+          ! grep -qE "reference/(coverage|api)" docs/llms.txt || exit 1
+
+      - name: Assert docs index check rejects a page without frontmatter
+        working-directory: minimal
+        run: |
+          echo "# Undescribed" > docs/how-to/undescribed.md
+          ! uv run --no-project --with pyyaml .prek/hooks/llms-txt.py --check || exit 1
+          rm docs/how-to/undescribed.md
 
       - name: Build docs without python
         working-directory: minimal

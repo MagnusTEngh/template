@@ -11,15 +11,17 @@
 ├── docs/                      # documentation for the template itself (Diataxis)
 │   └── agents/                # issue tracker, triage label and domain doc config for agent skills
 ├── zensical.toml              # builds docs/ into a local preview site
-├── .github/workflows/
-│   └── template-ci.yml        # generates and verifies projects
+├── .github/
+│   ├── CODEOWNERS             # who must approve changes to this repository
+│   └── workflows/
+│       └── template-ci.yml    # generates and verifies projects
 └── template/                  # everything a generated project receives
     ├── AGENTS.md.jinja
     ├── README.md.jinja
     ├── zensical.toml.jinja
     ├── flake.nix.jinja
     ├── .pre-commit-config.yaml.jinja
-    ├── .prek/hooks/*.sh       # one script per hook
+    ├── .prek/hooks/           # one script per hook
     ├── .github/
     │   ├── renovate.json.jinja
     │   └── workflows/         # docs.yml, prek.yml, tests.yml (all .jinja)

@@ -1,5 +1,11 @@
+---
+what:
+when:
+---
+
 <!--
 Save as docs/adr/NNNN-short-descriptive-title.md (next number = highest existing + 1).
+Fill in `what` and `when` above for docs/llms.txt.
 Delete this comment and any unused optional sections.
 -->
 # [Short title of the decision]
