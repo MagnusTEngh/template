@@ -15,11 +15,13 @@ Generate a project from your working tree (no push needed) and exercise what you
 
 ```bash
 cd /path/to/template-repo
-uvx copier copy --trust --defaults \
+uvx copier copy --trust --defaults --vcs-ref HEAD \
   --data project_name="test" \
   --data 'components=["git","nix","python","typescript","agents","renovate"]' \
   . /tmp/template-test
 ```
+
+`--vcs-ref HEAD` makes Copier use your working tree, including uncommitted changes. Without it, Copier uses the latest release tag.
 
 Then, in `/tmp/template-test`, run the checks for the components involved — for example `uv sync --all-groups` in `python/`, `uvx prek run -a`, and `uvx zensical build --clean`. Also generate with `--data 'components=["git"]'` when you touch exclusions or docs.
 
