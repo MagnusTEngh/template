@@ -8,7 +8,7 @@ The Nix component gives generated projects a reproducible environment layer: a f
 - The default package is a `pkgs.hello` placeholder that projects replace; keeping it buildable is what makes `nix flake check` and `nix build` meaningful in Template CI before customization.
 - The `formatter` output pins nixfmt as the one formatting tool, used by the `nixfmt` hook and `nix fmt` alike.
 
-Selecting Nix also enables the `flake` manager in Renovate (see [renovate](renovate.md)), so nixpkgs inputs arrive as grouped update PRs.
+Selecting Nix also enables the `nix` manager in Renovate (see [renovate](renovate.md)), so `flake.lock` is refreshed by the lock file maintenance PR.
 
 ## Related
 

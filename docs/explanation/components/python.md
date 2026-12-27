@@ -12,7 +12,7 @@ Branch coverage over `src/` with a hard threshold, always producing terminal and
 
 ## Design notes
 
-- uv was chosen over pip/poetry for speed, lockfiles, and dependency groups; the Renovate `pip` manager covers `pyproject.toml` and `uv.lock`.
+- uv was chosen over pip/poetry for speed, lockfiles, and dependency groups; the Renovate `pep621` manager covers `pyproject.toml` and `uv.lock`.
 - Everything under `python/` is what lets the Python and TypeScript components coexist.
 
 ## Related

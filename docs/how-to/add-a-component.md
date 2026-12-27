@@ -34,7 +34,7 @@ Why Template CI works this way: [../explanation/continuous-integration.md](../ex
 
 ## 6. Update Renovate (if it has dependencies)
 
-Add the manager to `enabledManagers` and a package rule in `template/.github/renovate.json.jinja`, guarded by `{% if '<name>' in components %}`.
+Add the [manager name](https://docs.renovatebot.com/modules/manager/) to `enabledManagers` in `template/.github/renovate.json.jinja`, guarded by `{% if '<name>' in components %}`. Updates are grouped automatically, so add a package rule only for special cases. Then add the component to the combinations in the `renovate-config` job of `.github/workflows/template-ci.yml`.
 
 ## 7. Document it
 
