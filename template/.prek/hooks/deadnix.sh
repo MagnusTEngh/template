@@ -2,4 +2,4 @@
 set -euo pipefail
 
 echo "Running deadnix..."
-deadnix
+deadnix --fail

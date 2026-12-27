@@ -58,7 +58,7 @@ Nix tools:
 
 - **Format**: `nix fmt`
 - **Lint**: `nix run nixpkgs#statix -- check`
-- **Dead code check**: `nix run nixpkgs#deadnix -- .`
+- **Dead code check**: `nix run nixpkgs#deadnix -- --fail .`
 
 {%- endif %}
 {%- if 'git' in components %}
