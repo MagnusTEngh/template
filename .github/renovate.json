@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Keeps the action versions current in this repository's workflows and in the workflow templates",
-  "extends": ["config:recommended"],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "enabledManagers": ["github-actions"],
   "github-actions": {
     "managerFilePatterns": ["/^template/\\.github/workflows/.+\\.ya?ml\\.jinja$/"]

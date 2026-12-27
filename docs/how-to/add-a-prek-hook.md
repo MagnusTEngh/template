@@ -25,6 +25,8 @@ The `groups` value enables `prek run -a --group <component>` and decides which C
 
 For per-component hooks, add a job to `template/.github/workflows/prek.yml.jinja` guarded by the same `{% if '<component>' in components %}` block, installing the tool and running the same command the script uses. `pytest` is the exception: it runs in `template/.github/workflows/tests.yml.jinja`, which also publishes the coverage.
 
+Reference actions by commit hash with the version in a comment, like the existing jobs do. Renovate updates both.
+
 ## 4. Document it
 
 - Add the hook to the component's hook list in the root `README.md`.
