@@ -235,3 +235,42 @@ jobs:
           test -f site/assets/extra.js
           grep -q "assets/extra.css" site/index.html
           grep -q "assets/extra.js" site/index.html
+
+  docs-nix:
+    name: Docs with Nix and without Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+
+      - name: Install copier
+        run: uv tool install copier
+
+      - name: Generate template with git and nix
+        run: |
+          copier copy --defaults --trust \
+            --data project_name="template-nix" \
+            --data 'components=["git","nix"]' \
+            "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/nix-only"
+
+      # Runs the step from the generated workflow itself, so it cannot depend
+      # on a folder that only the Python steps create.
+      - name: Run the Nix API fragment step of the generated Docs workflow
+        working-directory: nix-only
+        run: |
+          yq -e '.jobs.build.steps[] | select(.name == "Nix API fragment") | .run' \
+            .github/workflows/docs.yml > "$RUNNER_TEMP/nix-fragment.sh"
+          bash -e "$RUNNER_TEMP/nix-fragment.sh"
+          test -f .generated/api-nix.md
+
+      - name: Build docs without python
+        working-directory: nix-only
+        run: |
+          uvx zensical build --clean
+          test -f site/reference/api/nix/index.html
