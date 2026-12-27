@@ -2,9 +2,9 @@
 
 The Python component generates a uv-based project entirely under `python/` — src, tests, and scripts — so Python never mixes with files from other components at the repository root. Tool configuration (coverage, pytest, ruff, ty) lives in [`python/pyproject.toml.jinja`](../../../template/python/pyproject.toml.jinja), the source of truth for thresholds and settings.
 
-## Quality gates, wired three ways
+## Quality gates, wired two ways
 
-ty, pytest, ruff (with Google-convention pydocstyle), and ruff-format each exist as a prek hook, a CI job, and a pre-commit/push stage in the Checks & Coverage workflow — the same command everywhere. The hook mapping is in the [components reference](../../reference/components.md); the shape of the system is in [prek hooks](../prek.md).
+ty, pytest, ruff (with Google-convention pydocstyle), and ruff-format each exist as a prek hook and a CI job — the same command everywhere. `pytest` runs in the Tests & Coverage workflow, the others in Prek Hooks. The hook mapping is in the [components reference](../../reference/components.md); the shape of the system is in [prek hooks](../prek.md).
 
 ## Coverage
 

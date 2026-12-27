@@ -13,8 +13,8 @@ Because the generation uses the checked-out working tree, a pull request is vali
 Three workflows are generated conditionally; the [workflows reference](../reference/workflows.md) links each to its template file:
 
 - **Docs** — always.
-- **Prek Hooks** — with Python or TypeScript.
-- **Checks & Coverage** — with Python.
+- **Prek Hooks** — with Nix, Python or TypeScript.
+- **Tests & Coverage** — with Python.
 
 ## The design idea
 

@@ -6,7 +6,7 @@ The template standardizes on [Prek](https://github.com/prek/prek) as the single 
 
 Defining hooks as local scripts means tool versions are managed by the project's own dependency managers — uv for Python tools, Nix for Nix tools, npm for TypeScript tools — and Renovate updates them like any other dependency. One mechanism owns versions; prek only orchestrates when hooks run.
 
-The same command therefore serves three contexts: local pre-commit, the per-hook CI jobs in the generated `prek.yml` (so a red CI job is a hook you can run locally, identically), and staged enforcement in the Checks & Coverage workflow, which runs lint at the pre-commit stage and tests at pre-push to separate fast feedback from slower verification.
+The same command therefore serves two contexts: local pre-commit and the per-hook CI jobs in the generated `prek.yml`, so a red CI job is a hook you can run locally, identically. `pytest` is the exception: it runs in the Tests & Coverage workflow, which also publishes the coverage. The Docs workflow runs it once more to build the coverage page.
 
 ## Extending
 

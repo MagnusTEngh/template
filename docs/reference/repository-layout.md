@@ -13,10 +13,12 @@
 ├── zensical.toml              # builds docs/ into a local preview site
 ├── .github/
 │   ├── CODEOWNERS             # who must approve changes to this repository
+│   ├── renovate.json          # updates action versions here and in template/
 │   └── workflows/
 │       └── template-ci.yml    # generates and verifies projects
 └── template/                  # everything a generated project receives
     ├── AGENTS.md.jinja
+    ├── .agents/README.md      # explains .agents and the .claude symlink
     ├── README.md.jinja
     ├── zensical.toml.jinja
     ├── flake.nix.jinja

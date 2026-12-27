@@ -46,10 +46,6 @@
 *.md diff=unified
 *.py diff=unified
 
-# Merge settings
-*.md merge=union
-*.py merge=union
-
 # Language detection
 *.nix linguist-language=Nix
 *.py linguist-language=Python
