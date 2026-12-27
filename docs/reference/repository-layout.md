@@ -18,7 +18,7 @@
     ├── zensical.toml.jinja
     ├── flake.nix.jinja
     ├── .pre-commit-config.yaml.jinja
-    ├── .prek/hooks/*.sh       # one script per hook
+    ├── .prek/hooks/           # one script per hook
     ├── .github/
     │   ├── renovate.json.jinja
     │   └── workflows/         # docs.yml, prek.yml, tests.yml (all .jinja)

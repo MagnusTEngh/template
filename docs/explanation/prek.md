@@ -1,6 +1,6 @@
 # Prek Hooks
 
-The template standardizes on [Prek](https://github.com/prek/prek) as the single place where code quality checks are defined: one config (the generated `.pre-commit-config.yaml`), one script per hook (`.prek/hooks/<tool>.sh`), and one group tag per hook — the owning component, or `always` for markdownlint. Hook entries are wrapped in `{% if '<component>' in components %}` blocks, so a project with fewer components gets a smaller config.
+The template standardizes on [Prek](https://github.com/prek/prek) as the single place where code quality checks are defined: one config (the generated `.pre-commit-config.yaml`), one script per hook (`.prek/hooks/<tool>.sh`), and one group tag per hook — the owning component, or `always` for markdownlint and `llms-txt`. Hook entries are wrapped in `{% if '<component>' in components %}` blocks, so a project with fewer components gets a smaller config.
 
 ## Why this shape
 

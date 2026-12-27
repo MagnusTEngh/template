@@ -17,4 +17,4 @@ Answers are stored in `.copier-answers.yml` in the generated project, together w
 - `_subdirectory: template` — the project content lives in `template/`.
 - `_templates_suffix: .jinja` — only `.jinja` files are rendered; all other files are copied verbatim.
 - `_min_copier_version: "9.0.0"`.
-- One `_task` runs `git init` after generation when the `git` component is selected (hence `--trust`).
+- `_tasks` run after generation (hence `--trust`): `git init` with the `git` component, the `.claude` symlink with `agents`, and always the script that writes `docs/llms.txt`.
