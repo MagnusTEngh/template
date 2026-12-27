@@ -6,6 +6,10 @@ The Docs component is the only one always included: every generated project gets
 
 Coverage tables and API pages are generated at build time into the gitignored `.generated/` directory and embedded with the Snippets extension (`--8<--`): Python coverage from the coverage report, Python API from docstrings (mkdocstrings), Nix API from RFC 145 doc comments (nixdoc). Keeping fragments out of Git avoids committing build artifacts and keeps the docs truthful about the current code. The Docs workflow generates them before building; the local commands are in the project's development how-to.
 
+## Docs index for LLMs
+
+`docs/llms.txt` lists every page with what it contains and when to read it, so an agent can pick the right page without opening them all; `AGENTS.md` points to it. The `llms-txt` prek hook builds it from each page's `what` and `when` frontmatter and fails when a page lacks them. Unlike the fragments in `.generated/`, the index is committed, because agents read it from a fresh checkout. A Copier task writes the first version, so it only lists pages of the selected components.
+
 ## Build and publishing
 
 Zensical is configured in `zensical.toml` with nav mirroring the quadrants. With Python selected, the docs tooling is pinned as Python dependency groups so Renovate keeps it updated; without Python, the docs build with `uvx zensical` and no Python environment at all. The Docs workflow deploys to GitHub Pages from `main` after a one-time Pages setup.
