@@ -7,8 +7,8 @@ Components are toggled by the `components` multiselect question (see [copier-que
 | `git` | `.gitattributes`, `.gitmessage`; runs `git init` after generation | — | — |
 | `agents` | `AGENTS.md` | — | — |
 | `docs` | `docs/`, `zensical.toml`, `docs.yml` workflow | `markdownlint`, `llms-txt` (always, any component set) | — |
-| `nix` | `flake.nix`, `nixfmt.sh`, `statix.sh`, `deadnix.sh` | `nixfmt`, `statix`, `deadnix` | `flake` |
-| `python` | `python/` (uv project), `tests.yml` workflow, `ty.sh`, `pytest.sh`, `ruff.sh`, `ruff-format.sh` | `ty`, `pytest`, `ruff`, `ruff-format` | `pip` |
+| `nix` | `flake.nix`, `nixfmt.sh`, `statix.sh`, `deadnix.sh` | `nixfmt`, `statix`, `deadnix` | `nix` |
+| `python` | `python/` (uv project), `tests.yml` workflow, `ty.sh`, `pytest.sh`, `ruff.sh`, `ruff-format.sh` | `ty`, `pytest`, `ruff`, `ruff-format` | `pep621` |
 | `typescript` | `ts/` (npm project), `tsc.sh`, `vitest.sh`, `biome.sh`, `biome-format.sh` | `tsc`, `vitest`, `biome-lint`, `biome-format` | `npm` |
 | `renovate` | `.github/renovate.json` | — | — |
 

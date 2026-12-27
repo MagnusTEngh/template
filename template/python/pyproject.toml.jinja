@@ -19,6 +19,10 @@ docs = [
     "mkdocstrings-python>=1.13",
 ]
 
+[tool.uv]
+# Keep in sync with minimumReleaseAge in .github/renovate.json
+exclude-newer = "7 days"
+
 [tool.coverage.run]
 branch = true
 source = ["src"]

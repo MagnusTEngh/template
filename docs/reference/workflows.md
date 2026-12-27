@@ -6,7 +6,7 @@ The workflow files are the source of truth for what each workflow does; this pag
 
 | Workflow | File | Purpose |
 |---|---|---|
-| Template CI | [template-ci.yml](../../.github/workflows/template-ci.yml) | Generates projects (all components, and Git-only) and verifies them end to end |
+| Template CI | [template-ci.yml](../../.github/workflows/template-ci.yml) | Generates projects (all components, and Git-only) and verifies them end to end; validates the generated Renovate config at every level |
 
 ## Generated projects
 
