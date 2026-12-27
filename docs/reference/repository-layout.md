@@ -9,6 +9,7 @@
 ├── copier.yml                 # questions, defaults, _exclude rules, tasks
 ├── README.md                  # component documentation
 ├── docs/                      # documentation for the template itself (Diataxis)
+│   └── agents/                # issue tracker, triage label and domain doc config for agent skills
 ├── zensical.toml              # builds docs/ into a local preview site
 ├── .github/workflows/
 │   └── template-ci.yml        # generates and verifies projects
