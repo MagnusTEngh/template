@@ -1,36 +1,39 @@
 [project]
 site_name = "{{ project_name }}"
-nav = [
-  { "Home" = "index.md" },
-  { "Tutorials" = "tutorials/index.md" },
-  { "How-to guides" = ["how-to/index.md", "how-to/development.md", "how-to/customize-appearance.md"] },
-  { "Reference" = [
-    "reference/index.md",
-    "reference/glossary.md",
-    "reference/documentation-rules.md",
-{%- if 'python' in components %}
-    "reference/coverage.md",
-{%- endif %}
-{%- if 'python' in components or 'nix' in components %}
-    "reference/api/index.md",
-{%- if 'python' in components %}
-    "reference/api/python.md",
-{%- endif %}
-{%- if 'nix' in components %}
-    "reference/api/nix.md",
-{%- endif %}
-{%- endif %}
-  ] },
-  { "Explanation" = ["explanation/index.md", "explanation/architecture.md", "explanation/decisions/index.md", "explanation/decisions/template.md"] },
-]
+extra_css = ["assets/extra.css"]
+extra_javascript = ["assets/extra.js"]
 
-extra_css = ["stylesheets/extra.css"]
-extra_javascript = ["stylesheets/extra.js"]
-
-[project.markdown_extensions]
-pymdownx.snippets.base_path = "."
+# Navigation is defined in docs/.nav.yml
+[project.plugins.awesome-nav]
 {%- if 'python' in components %}
 
 [project.plugins.mkdocstrings.handlers.python]
 paths = ["python/src"]
 {%- endif %}
+
+# Defining markdown_extensions replaces the defaults, so list them all.
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.snippets.base_path = ["."]
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}

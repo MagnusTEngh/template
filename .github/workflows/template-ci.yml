@@ -94,10 +94,10 @@ jobs:
       - name: Assert custom stylesheets are published and referenced
         working-directory: generated
         run: |
-          test -f site/stylesheets/extra.css
-          test -f site/stylesheets/extra.js
-          grep -q "stylesheets/extra.css" site/index.html
-          grep -q "stylesheets/extra.js" site/index.html
+          test -f site/assets/extra.css
+          test -f site/assets/extra.js
+          grep -q "assets/extra.css" site/index.html
+          grep -q "assets/extra.js" site/index.html
 
       - name: Assert coverage table and Python API page
         working-directory: generated
@@ -206,7 +206,7 @@ jobs:
       - name: Assert custom stylesheets are published without python
         working-directory: minimal
         run: |
-          test -f site/stylesheets/extra.css
-          test -f site/stylesheets/extra.js
-          grep -q "stylesheets/extra.css" site/index.html
-          grep -q "stylesheets/extra.js" site/index.html
+          test -f site/assets/extra.css
+          test -f site/assets/extra.js
+          grep -q "assets/extra.css" site/index.html
+          grep -q "assets/extra.js" site/index.html
