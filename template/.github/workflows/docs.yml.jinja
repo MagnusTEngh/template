@@ -38,7 +38,9 @@ jobs:
 {%- if 'nix' in components %}
       - name: Nix API fragment
         if: always()
-        run: nix run nixpkgs#nixdoc -- --file flake.nix --category "" --description "" --prefix "" --anchor-prefix "" > .generated/api-nix.md
+        run: |
+          mkdir -p .generated
+          nix run nixpkgs#nixdoc -- --file flake.nix --category "" --description "" --prefix "" --anchor-prefix "" > .generated/api-nix.md
 {%- endif %}
       - name: Build docs
         if: always()
