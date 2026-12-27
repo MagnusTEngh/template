@@ -51,6 +51,7 @@ _exclude:
   - "{% if 'git' not in components %}.gitattributes{% endif %}"
   - "{% if 'git' not in components %}.gitmessage{% endif %}"
   - "{% if 'agents' not in components %}AGENTS.md{% endif %}"
+  - "{% if 'agents' not in components %}.agents{% endif %}"
   - "{% if 'nix' not in components %}flake.nix{% endif %}"
   - "{% if 'nix' not in components %}.prek/hooks/nixfmt.sh{% endif %}"
   - "{% if 'nix' not in components %}.prek/hooks/statix.sh{% endif %}"

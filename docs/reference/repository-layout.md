@@ -17,6 +17,7 @@
 │       └── template-ci.yml    # generates and verifies projects
 └── template/                  # everything a generated project receives
     ├── AGENTS.md.jinja
+    ├── .agents/README.md      # explains .agents and the .claude symlink
     ├── README.md.jinja
     ├── zensical.toml.jinja
     ├── flake.nix.jinja

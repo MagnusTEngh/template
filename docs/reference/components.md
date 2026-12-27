@@ -5,7 +5,7 @@ Components are toggled by the `components` multiselect question (see [copier-que
 | Component | Generates | Prek hooks | Renovate manager |
 |---|---|---|---|
 | `git` | `.gitattributes`, `.gitmessage`; runs `git init` after generation | — | — |
-| `agents` | `AGENTS.md` | — | — |
+| `agents` | `AGENTS.md`, `.agents/README.md`, `.claude` symlink to `.agents` | — | — |
 | `docs` | `docs/`, `zensical.toml`, `docs.yml` workflow | `markdownlint`, `llms-txt` (always, any component set) | — |
 | `nix` | `flake.nix`, `nixfmt.sh`, `statix.sh`, `deadnix.sh` | `nixfmt`, `statix`, `deadnix` | `nix` |
 | `python` | `python/` (uv project), `tests.yml` workflow, `ty.sh`, `pytest.sh`, `ruff.sh`, `ruff-format.sh` | `ty`, `pytest`, `ruff`, `ruff-format` | `pep621` |
