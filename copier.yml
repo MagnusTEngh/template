@@ -58,7 +58,7 @@ _exclude:
   - "{% if 'nix' not in components %}.prek/hooks/deadnix.sh{% endif %}"
   - "{% if 'python' not in components %}python/**{% endif %}"
   - "{% if 'python' not in components %}.github/workflows/tests.yml{% endif %}"
-  - "{% if 'python' not in components and 'typescript' not in components %}.github/workflows/prek.yml{% endif %}"
+  - "{% if 'nix' not in components and 'python' not in components and 'typescript' not in components %}.github/workflows/prek.yml{% endif %}"
   - "{% if 'python' not in components %}.prek/hooks/ty.sh{% endif %}"
   - "{% if 'python' not in components %}.prek/hooks/pytest.sh{% endif %}"
   - "{% if 'python' not in components %}.prek/hooks/ruff.sh{% endif %}"

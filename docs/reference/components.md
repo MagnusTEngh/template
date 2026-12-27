@@ -14,7 +14,7 @@ Components are toggled by the `components` multiselect question (see [copier-que
 
 ## Conditional workflow generation
 
-- `prek.yml` is generated when Python or TypeScript is selected (it contains the per-hook jobs); markdownlint and `llms-txt` run there regardless.
+- `prek.yml` is generated when Nix, Python or TypeScript is selected (it contains the per-hook jobs); markdownlint and `llms-txt` run there regardless.
 - `tests.yml` (Checks & Coverage) is generated when Python is selected; it also runs the TypeScript steps when that component is selected.
 
 ## Always generated
