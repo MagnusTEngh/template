@@ -17,6 +17,17 @@ Lock file maintenance automerges only at `yolo`. It refreshes everything the ver
 
 The split is intentionally coarse: the levels only decide how much human review dependency updates get, not which ecosystems are scanned — that follows from the selected components.
 
+## The 7-day wait and lock files
+
+Renovate checks release age for the updates it picks itself. During lock file maintenance the package manager picks the versions, so uv and npm enforce the same 7 days through their own settings:
+
+- uv: `exclude-newer` in `python/pyproject.toml`.
+- npm: `min-release-age` in `ts/.npmrc`. It needs npm 11.10 or later; older versions, such as the npm 10 bundled with Node 22, ignore it.
+
+These settings also apply to local installs. If a security fix is less than 7 days old, relax the setting to install it sooner. When you change the wait, change it in `.github/renovate.json` too.
+
+**Limitation: `flake.lock` is not updated automatically.** Nix has no minimum release age setting, so lock file maintenance is turned off for it. Run `nix flake update` to refresh the inputs. Renovate still proposes updates for inputs pinned to a versioned ref.
+
 ## Why automerge is safe here
 
 The generated CI runs the same hooks locally and in CI (prek per component, tests, docs build), so an automerged dependency PR has already passed the project's full check set. That is the premise the levels rely on; if a project weakens its CI, it should also lower its automerge level.
