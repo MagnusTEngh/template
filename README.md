@@ -39,7 +39,7 @@ Adds AGENTS.md boilerplate and instructions for installing agent skills with `np
 
 Always included: a [Diataxis](https://diataxis.fr/)-structured docs/ folder built with [Zensical](https://zensical.org/). The quadrants are `tutorials/` (whole tasks taught start to finish), `how-to/` (task steps), `reference/` (lookup facts such as the glossary and coverage), and `explanation/` (architecture and ADRs). If agents are included, AGENTS.md points agents at the docs/ conventions to follow when maintaining it.
 
-Custom CSS goes in `docs/stylesheets/extra.css` and JS in `docs/stylesheets/extra.js`; both are generated empty and only change the site once you fill them in (see `docs/how-to/customize-appearance.md`).
+Custom CSS goes in `docs/assets/extra.css` and JS in `docs/assets/extra.js`; both are generated empty and only change the site once you fill them in (see `docs/how-to/customize-appearance.md`).
 
 The docs site is built by the `Docs` workflow and published to `https://<owner>.github.io/<repo>/`.
 
