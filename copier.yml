@@ -42,6 +42,11 @@ _tasks:
     when: "{% if 'agents' in components %}true{% endif %}"
     help: Symlink .claude to .agents so Claude Code reads the same agent files
 
+  # Existing pages without frontmatter must not abort the run; the llms-txt hook
+  # reports them.
+  - command: '"{{ _copier_python }}" .prek/hooks/llms-txt.py || true'
+    help: Generate docs/llms.txt, the docs index for LLMs
+
 _exclude:
   - "{% if 'git' not in components %}.gitattributes{% endif %}"
   - "{% if 'git' not in components %}.gitmessage{% endif %}"

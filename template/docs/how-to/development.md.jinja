@@ -1,3 +1,8 @@
+---
+what: Setup, test, lint and docs build commands for each component
+when: you need to run, test or build something in this project
+---
+
 # Development
 
 This guide explains how to use the different components of this template.
@@ -156,5 +161,11 @@ nix run nixpkgs#nixdoc -- --file flake.nix --category "" --description "" --pref
 ```
 {%- endif %}
 {%- endif %}
+
+`docs/llms.txt` is the docs index for LLMs, built from the `what` and `when` frontmatter of every page. Commit it after regenerating it:
+
+```bash
+prek run -a llms-txt
+```
 
 Follow [Documentation Rules](../reference/documentation-rules.md) before adding or changing docs.

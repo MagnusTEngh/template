@@ -1,3 +1,8 @@
+---
+what: How to add custom styles, scripts and colours to the docs site
+when: you change how the docs site looks
+---
+
 # Customize the Appearance
 
 How to add project-specific styling and scripting to the docs site.
