@@ -106,6 +106,73 @@ jobs:
           grep -q "main.main" site/reference/api/python/index.html
           grep -q "Print the hello greeting." site/reference/api/python/index.html
 
+  renovate-config:
+    name: Validate Renovate config (${{ matrix.level }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - level: minimal
+            automerge: '[]'
+          - level: patch
+            automerge: '["patch"]'
+          - level: minor
+            automerge: '["digest","minor","patch","pin","pinDigest"]'
+          - level: yolo
+            automerge: '"all"'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: template/python/pyproject.toml.jinja
+
+      # Renovate needs a newer Node than the runner default; npm otherwise
+      # silently falls back to an old Renovate release.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install copier and Renovate
+        run: |
+          uv tool install copier
+          npm install -g renovate@45
+
+      - name: Generate and validate every component combination
+        env:
+          LEVEL: ${{ matrix.level }}
+          EXPECTED_AUTOMERGE: ${{ matrix.automerge }}
+        run: |
+          i=0
+          for components in \
+            '["renovate"]' \
+            '["nix","renovate"]' \
+            '["python","renovate"]' \
+            '["typescript","renovate"]' \
+            '["nix","python","renovate"]' \
+            '["nix","typescript","renovate"]' \
+            '["python","typescript","renovate"]' \
+            '["git","nix","python","typescript","agents","renovate"]'
+          do
+            echo "::group::$LEVEL $components"
+            project="$RUNNER_TEMP/renovate-$((i += 1))"
+            copier copy --defaults --trust --quiet \
+              --data project_name="template-renovate" \
+              --data "components=$components" \
+              --data renovate_level="$LEVEL" \
+              "$GITHUB_WORKSPACE" "$project"
+            renovate-config-validator --strict --no-global "$project/.github/renovate.json"
+            # Automerged update types must match the level
+            jq -e --argjson expected "$EXPECTED_AUTOMERGE" '
+              (if .automerge then "all"
+               else [.packageRules[] | select(.automerge) | .matchUpdateTypes[]] | sort
+               end) == $expected
+            ' "$project/.github/renovate.json"
+            echo "::endgroup::"
+          done
+
   docs-minimal:
     name: Docs without optional components
     runs-on: ubuntu-latest
