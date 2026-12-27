@@ -30,7 +30,7 @@ jobs:
       - name: Generate template with all components
         run: |
           copier copy --defaults --trust \
-            --data project_name="template-test" \
+            --data project_name="Template Test" \
             --data 'components=["git","nix","python","typescript","agents","renovate"]' \
             "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/generated"
 
