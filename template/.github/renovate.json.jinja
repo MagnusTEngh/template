@@ -16,7 +16,11 @@
   ],
   {%- if 'nix' in components %}
   "nix": {
-    "enabled": true
+    "enabled": true,
+    "lockFileMaintenance": {
+      "description": "Nix cannot enforce a minimum release age, so update flake.lock by hand",
+      "enabled": false
+    }
   },
   {%- endif %}
   "ignoreUnstable": true,
@@ -69,7 +73,9 @@
   "branchTopic": "{{{depNameSanitized}}}-{{{newVersionSanitized}}}",
 {% endraw %}
   "lockFileMaintenance": {
+    "description": "uv and npm enforce the 7 days themselves (python/pyproject.toml, ts/.npmrc)",
     "enabled": true,
+    "minimumReleaseAge": null,
     "schedule": ["before 5am every weekday"],
     "automerge": {% if renovate_level == 'yolo' %}true{% else %}false{% endif %}
   },
