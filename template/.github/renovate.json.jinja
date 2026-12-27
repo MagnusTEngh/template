@@ -76,7 +76,7 @@
     "description": "uv and npm enforce the 7 days themselves (python/pyproject.toml, ts/.npmrc)",
     "enabled": true,
     "minimumReleaseAge": null,
-    "schedule": ["before 5am every weekday"],
+    "schedule": ["before 5am on monday"],
     "automerge": {% if renovate_level == 'yolo' %}true{% else %}false{% endif %}
   },
   "rangeStrategy": "bump",

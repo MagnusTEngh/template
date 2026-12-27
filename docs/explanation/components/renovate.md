@@ -13,7 +13,7 @@ The `renovate_level` question switches the automerge posture:
 | `minor` | Minor, patch, pin, and digest updates merge themselves when checks pass. Major updates wait for a human. |
 | `yolo` | Everything merges itself when checks pass, including major updates and lock file maintenance. |
 
-Lock file maintenance automerges only at `yolo`. It refreshes everything the version ranges allow, and open-ended ranges such as `pytest>=8.0` allow major updates.
+Lock file maintenance opens a PR on Monday mornings (before 05:00 UTC) and automerges only at `yolo`. It refreshes everything the version ranges allow, and open-ended ranges such as `pytest>=8.0` allow major updates. To change this for one project, edit `lockFileMaintenance` in its `.github/renovate.json`.
 
 The split is intentionally coarse: the levels only decide how much human review dependency updates get, not which ecosystems are scanned — that follows from the selected components.
 
