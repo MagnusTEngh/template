@@ -1,5 +1,1 @@
-# Glossary
-
-| Word | Definition |
-|---|---|
-|||
+--8<-- "GLOSSARY.md"
