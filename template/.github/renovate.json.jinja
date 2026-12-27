@@ -6,91 +6,72 @@
   "enabledManagers": [
     "github-actions",
     "npm",
-    "pip",
+    "pep621",
+    "pip_requirements",
     "dockerfile",
     "docker-compose"
-    {% if 'nix' in components %},
-    "flake"
-    {% endif %}
+    {%- if 'nix' in components %},
+    "nix"
+    {%- endif %}
   ],
-  "ignoreUnstable": true,
-  "age": {
-    "maxDays": 7
+  {%- if 'nix' in components %}
+  "nix": {
+    "enabled": true
   },
+  {%- endif %}
+  "ignoreUnstable": true,
+  "minimumReleaseAge": "7 days",
   "vulnerabilityAlerts": {
     "enabled": true,
     "addLabels": ["vulnerability"]
   },
   "packageRules": [
     {
-      "matchUpdateTypes": ["major", "minor", "patch"],
-      "matchDatasources": ["npm", "pypi", "docker"{% if 'nix' in components %}, "nixpkgs"{% endif %}],
-      "rangeStrategy": "bump"
-    },
-    {% if 'nix' in components %}
-    {
-      "description": "Nix flake updates",
-      "matchManagers": ["flake"],
-      "matchPackagePatterns": ["*"],
-      "groupName": "nix dependencies",
-      "groupSlug": "nix",
-      "enabled": true,
-      "rangeStrategy": "bump"
-    },
-    {% endif %}
-    {% if 'python' in components %}
-    {
-      "description": "Python dependencies (uv/pip)",
-      "matchManagers": ["pip"],
-      "matchFileNames": ["python/pyproject.toml", "requirements.txt", "python/uv.lock"],
-      "matchPackagePatterns": ["*"],
-      "groupName": "python dependencies",
-      "groupSlug": "python",
-      "enabled": true,
-      "rangeStrategy": "bump"
-    },
-    {% endif %}
-    {
       "description": "Group all updates together",
-      "matchPackagePatterns": ["*"],
+      "matchPackageNames": ["*"],
       "groupName": "all dependencies",
       "groupSlug": "all",
-      "enabled": true
+      "prPriority": {% if renovate_level in ['patch', 'minor'] %}5{% else %}30{% endif %}
+    },
+    {%- if renovate_level == 'patch' %}
+    {
+      "description": "Automerge patch updates only",
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
+    {%- elif renovate_level == 'minor' %}
+    {
+      "description": "Automerge everything except major updates",
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "automerge": true
+    },
+    {%- endif %}
+    {
+      "description": "Do not raise the minimum supported Python version",
+      "matchManagers": ["pep621"],
+      "matchDepTypes": ["requires-python"],
+      "enabled": false
     }
   ],
-  "prConcurrencyLimit": 10,
-  "prPriority": 30,
+  "prConcurrentLimit": 10,
   "timezone": "Etc/UTC",
   "schedule": ["after 10pm every weekday"],
   "rebaseWhen": "behind-base-branch",
-  {% if renovate_level == 'minimal' %}
-  "automerge": false,
+  "automerge": {% if renovate_level == 'yolo' %}true{% else %}false{% endif %},
   "automergeType": "pr",
-  {% elif renovate_level == 'yolo' %}
-  "automerge": true,
-  "automergeType": "pr",
-  {% else %}
-  "automerge": true,
-  "automergeType": "pr",
-  "prPriority": 5,
-  {% endif %}
+  {%- if renovate_level == 'patch' %}
+  "separateMinorPatch": true,
+  {%- endif %}
   "labels": ["dependencies"],
   "assignees": [],
   "reviewers": [],
 {% raw %}
   "branchTopic": "{{{depNameSanitized}}}-{{{newVersionSanitized}}}",
-  "commitMessageTopic": "Update {{{depName}}} to {{{newVersion}}}",
-  "prTitle": "Update {{{depName}}} to {{{newVersion}}}",
 {% endraw %}
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["before 5am every weekday"],
-    {%- if renovate_level == 'minimal' %}
-    "automerge": false
-    {%- else %}
-    "automerge": true,
-    "automergeType": "pr"
-    {%- endif %}
+    "automerge": {% if renovate_level == 'yolo' %}true{% else %}false{% endif %}
   },
   "rangeStrategy": "bump",
   "ignorePaths": [
