@@ -14,7 +14,7 @@ Three workflows are generated conditionally; the [workflows reference](../refere
 
 - **Docs** — always.
 - **Prek Hooks** — with Nix, Python or TypeScript.
-- **Checks & Coverage** — with Python.
+- **Tests & Coverage** — with Python.
 
 ## The design idea
 

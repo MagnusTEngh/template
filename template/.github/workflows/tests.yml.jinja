@@ -1,4 +1,4 @@
-name: Checks & Coverage
+name: Tests & Coverage
 
 on:
   push:
@@ -21,17 +21,9 @@ jobs:
           enable-cache: true
       - run: uv sync --all-groups
         working-directory: python
-{% if 'typescript' in components %}
-      - run: npm install
-        working-directory: ts
-{% endif %}
-      - uses: j178/prek-action@v2
-        with:
-          install-only: true
-      - name: Lint hooks
-        run: prek run --all-files --group python --group always --show-diff-on-failure
       - name: Tests with coverage
-        run: prek run --all-files --group python --group always --hook-stage pre-push
+        run: uv run pytest
+        working-directory: python
       - name: Coverage summary
         if: always()
         working-directory: python

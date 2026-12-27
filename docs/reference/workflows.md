@@ -13,7 +13,7 @@ The workflow files are the source of truth for what each workflow does; this pag
 | Workflow | Template file | Generated when | Purpose |
 |---|---|---|---|
 | Docs | [docs.yml.jinja](../../template/.github/workflows/docs.yml.jinja) | always | Generates docs fragments, builds the Zensical site, deploys to Pages |
-| Prek Hooks | [prek.yml.jinja](../../template/.github/workflows/prek.yml.jinja) | Nix, Python or TypeScript | One CI job per prek hook |
-| Checks & Coverage | [tests.yml.jinja](../../template/.github/workflows/tests.yml.jinja) | Python | Lint at pre-commit stage, tests at pre-push stage, coverage summary and artifact |
+| Prek Hooks | [prek.yml.jinja](../../template/.github/workflows/prek.yml.jinja) | Nix, Python or TypeScript | One CI job per prek hook, except `pytest` |
+| Tests & Coverage | [tests.yml.jinja](../../template/.github/workflows/tests.yml.jinja) | Python | Runs `pytest`, coverage summary and artifact |
 
 The `prek.yml` jobs intentionally mirror the hook scripts in `.prek/hooks/`, so a hook behaves the same locally, at pre-commit, and in CI.

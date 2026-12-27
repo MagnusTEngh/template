@@ -23,7 +23,7 @@ The `groups` value enables `prek run -a --group <component>` and decides which C
 
 ## 3. Add the CI job
 
-For per-component hooks, add a job to `template/.github/workflows/prek.yml.jinja` guarded by the same `{% if '<component>' in components %}` block, installing the tool and running the same command the script uses. Python-component hooks also run in the `Checks & Coverage` workflow (`template/.github/workflows/tests.yml.jinja`).
+For per-component hooks, add a job to `template/.github/workflows/prek.yml.jinja` guarded by the same `{% if '<component>' in components %}` block, installing the tool and running the same command the script uses. `pytest` is the exception: it runs in `template/.github/workflows/tests.yml.jinja`, which also publishes the coverage.
 
 ## 4. Document it
 
