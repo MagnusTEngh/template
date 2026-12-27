@@ -1,6 +1,6 @@
 # Docs Component
 
-The Docs component is the only one always included: every generated project gets a documentation site built with [Zensical](https://zensical.org/) and organized by [Diataxis](https://diataxis.fr/) — `tutorials/`, `how-to/`, `reference/`, `explanation/`, each with an `index.md`. Custom CSS and JS are generated empty under `docs/stylesheets/`.
+The Docs component is the only one always included: every generated project gets a documentation site built with [Zensical](https://zensical.org/) and organized by [Diataxis](https://diataxis.fr/) — `tutorials/`, `how-to/`, `reference/`, `explanation/`, ordered by `.nav.yml` files. Custom CSS and JS are generated empty under `docs/assets/`.
 
 ## Generated content and `.generated/`
 
