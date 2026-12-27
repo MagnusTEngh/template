@@ -8,11 +8,11 @@ All template changes reach `main` through pull requests; Template CI must be gre
 
 ## 2. Tag the release
 
-Tags follow semantic versioning:
+Tags follow semantic versioning, without a leading `v`:
 
 ```bash
-git tag v1.2.3
-git push origin v1.2.3
+git tag 1.2.3
+git push origin 1.2.3
 ```
 
 Choose the version from the change size: breaking changes to generated projects (file moves, removed components, renamed questions) bump the major, template additions bump the minor, fixes bump the patch.
