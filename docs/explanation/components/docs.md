@@ -14,6 +14,14 @@ Coverage tables and API pages are generated at build time into the gitignored `.
 
 Zensical is configured in `zensical.toml` with nav mirroring the quadrants. With Python selected, the docs tooling is pinned as Python dependency groups so Renovate keeps it updated; without Python, the docs build with `uvx zensical` and no Python environment at all. The Docs workflow deploys to GitHub Pages from `main` after a one-time Pages setup.
 
+Publishing is optional, because a Pages site can be public even when the repository is private. With `publish_docs` set to `false`, the workflow only builds the docs, so broken docs are still caught. To turn publishing off in an existing project:
+
+```bash
+uvx copier update --trust --data publish_docs=false
+```
+
+The answer is stored, so later updates keep it. This stops new deployments but does not take down a site that is already published; [unpublish it on GitHub](https://docs.github.com/en/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site) as well.
+
 A new language needs exactly three additions — one generator step in `docs.yml`, one API page, matching nav and `exclude_docs` entries — a symmetry the template maintains deliberately.
 
 ## Related

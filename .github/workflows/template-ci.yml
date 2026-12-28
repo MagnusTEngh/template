@@ -236,6 +236,54 @@ jobs:
           grep -q "assets/extra.css" site/index.html
           grep -q "assets/extra.js" site/index.html
 
+  docs-publishing:
+    name: Docs publishing on and off
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: template/python/pyproject.toml.jinja
+
+      - name: Install copier
+        run: uv tool install copier
+
+      - name: Generate with the default, publishing on and publishing off
+        run: |
+          copier copy --defaults --trust \
+            --data project_name="template-docs" \
+            "$GITHUB_WORKSPACE" "$RUNNER_TEMP/default"
+          for publish in true false; do
+            copier copy --defaults --trust \
+              --data project_name="template-docs" \
+              --data publish_docs="$publish" \
+              "$GITHUB_WORKSPACE" "$RUNNER_TEMP/publish-$publish"
+          done
+
+      - name: Assert publishing is on by default and deploys to Pages
+        working-directory: ${{ runner.temp }}
+        run: |
+          cmp default/.github/workflows/docs.yml publish-true/.github/workflows/docs.yml
+          yq -e '
+            .jobs.deploy.permissions.pages == "write" and
+            .jobs.deploy.permissions.id-token == "write" and
+            ([.jobs.build.steps[] | select(.uses == "actions/upload-pages-artifact@*")] | length == 1) and
+            ([.jobs.deploy.steps[] | select(.uses == "actions/deploy-pages@*")] | length == 1)
+          ' publish-true/.github/workflows/docs.yml
+
+      # The build itself must stay the same, so broken docs are still caught.
+      - name: Assert publishing off removes only the Pages parts
+        working-directory: ${{ runner.temp }}
+        run: |
+          ! grep -nE "pages|id-token|deploy" publish-false/.github/workflows/docs.yml || exit 1
+          yq '
+            del(.jobs.deploy) |
+            del(.jobs.build.steps[] | select(.uses == "actions/upload-pages-artifact@*"))
+          ' publish-true/.github/workflows/docs.yml > expected.yml
+          diff <(yq -o=json expected.yml) <(yq -o=json publish-false/.github/workflows/docs.yml)
+
   docs-nix:
     name: Docs with Nix and without Python
     runs-on: ubuntu-latest

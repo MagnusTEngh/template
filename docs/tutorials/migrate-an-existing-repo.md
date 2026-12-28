@@ -28,7 +28,7 @@ Everything Copier writes lands in this branch and stays reviewable.
 uvx copier copy --trust gh:MagnusTEngh/template . --data project_name="Existing Repo"
 ```
 
-Answer the component and Renovate prompts. Existing files that collide with template files are overwritten, so check what changed:
+Answer the component, Renovate and docs publishing prompts. Existing files that collide with template files are overwritten, so check what changed:
 
 ```bash
 git status
