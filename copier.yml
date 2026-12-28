@@ -29,6 +29,11 @@ renovate_level:
     - yolo
   default: minimal
 
+publish_docs:
+  type: bool
+  help: Publish the docs to GitHub Pages?
+  default: true
+
 _tasks:
   - command: |
       if [ ! -d .git ]; then

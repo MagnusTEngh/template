@@ -80,6 +80,8 @@ git push -u origin main
 
 ## 6. Enable the docs site (one-time)
 
+Skip this step if you answered no to publishing the docs.
+
 Settings → Pages → Source: **GitHub Actions**, or:
 
 ```bash

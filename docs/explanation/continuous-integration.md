@@ -4,7 +4,7 @@ CI exists at two levels: the template verifies itself by generating and checking
 
 ## Template CI (this repository)
 
-`.github/workflows/template-ci.yml` is the template's safety net. It does not test the template files directly; it tests the projects they produce, in four jobs: one generates a project with every component and verifies it the way a user would experience it, one generates with only the Git component and asserts the docs still build while the language-specific pages are absent, one generates with Nix but not Python and runs the generated Docs workflow's Nix step, and one runs Renovate's config validator on the generated `renovate.json` for every update level and component combination. See [the workflow file](../../.github/workflows/template-ci.yml) for the exact steps and assertions.
+`.github/workflows/template-ci.yml` is the template's safety net. It does not test the template files directly; it tests the projects they produce, in five jobs: one generates a project with every component and verifies it the way a user would experience it, one generates with only the Git component and asserts the docs still build while the language-specific pages are absent, one generates with Nix but not Python and runs the generated Docs workflow's Nix step, one generates with docs publishing on and off and compares the two Docs workflows, and one runs Renovate's config validator on the generated `renovate.json` for every update level and component combination. See [the workflow file](../../.github/workflows/template-ci.yml) for the exact steps and assertions.
 
 Because the generation uses the checked-out working tree, a pull request is validated against the exact files it changes — the PR is effectively a trial run of the template.
 
